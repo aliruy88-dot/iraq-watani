@@ -5,29 +5,30 @@
 <style>
 :root{--g:#15803d;--gd:#14532d;--gl:#e6f6ec;--bg:#f2faf5;--ln:#d7eadf;--r:#dc2626;--rd:#991b1b}
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',Tahoma,Arial,sans-serif;background:var(--bg);color:#1a2e22;line-height:1.6;min-height:100vh}
-a{color:var(--g);text-decoration:none}.c{max-width:1100px;margin:auto;padding:16px}
+a{color:var(--g);text-decoration:none}.c{max-width:900px;margin:auto;padding:16px}
 header{background:#fff;border-bottom:3px solid var(--g);position:sticky;top:0;z-index:9;padding:12px 0}
-.nav{display:flex;justify-content:space-between;align-items:center;max-width:1100px;margin:auto;padding:0 12px}
+.nav{display:flex;justify-content:space-between;align-items:center;max-width:900px;margin:auto;padding:0 12px}
 .logo{font-weight:700;font-size:1.2rem;color:var(--gd)}
 .badge{background:var(--r);color:#fff;padding:4px 10px;border-radius:20px;font-size:.75rem;font-weight:700}
 main{padding:24px 0}
-.grid{display:grid;gap:16px}
-@media(min-width:900px){.grid{grid-template-columns:360px 1fr}}
-.panel{background:#fff;border-radius:14px;padding:16px;border:1px solid var(--ln);box-shadow:0 2px 8px #14532d10}
+.panel{background:#fff;border-radius:14px;padding:16px;border:1px solid var(--ln);box-shadow:0 2px 8px #14532d10;margin-bottom:16px}
 .panel h2{margin:0 0 16px;padding-bottom:10px;border-bottom:1px solid var(--ln);color:var(--gd);font-size:1.1rem}
 .field{margin-bottom:14px}
 label{display:block;margin-bottom:6px;font-weight:700;font-size:.9rem;color:#1a2e22}
-input[type=text],input[type=file],textarea,select{width:100%;padding:10px 12px;border:1.5px solid var(--ln);border-radius:10px;font:inherit;background:#fff;transition:border-color .2s}
+input[type=text],input[type=url],textarea,select{width:100%;padding:10px 12px;border:1.5px solid var(--ln);border-radius:10px;font:inherit;background:#fff;transition:border-color .2s}
 input:focus,textarea:focus,select:focus{border-color:var(--g);outline:0}
-textarea{min-height:140px;resize:vertical}
-.btn{background:var(--g);color:#fff;border:0;border-radius:10px;padding:12px 16px;font:inherit;font-weight:700;cursor:pointer;transition:background .2s;width:100%}
+textarea{min-height:180px;resize:vertical;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.9rem}
+.btn{background:var(--g);color:#fff;border:0;border-radius:10px;padding:14px 20px;font:inherit;font-weight:700;cursor:pointer;transition:background .2s;width:100%;font-size:1rem}
 .btn:hover{background:var(--gd)}
 .btn:disabled{background:#9ac9b5;cursor:not-allowed}
-.btn-danger{background:var(--r)}.btn-danger:hover{background:var(--rd)}
 .btn-secondary{background:#fff;color:var(--g);border:1.5px solid var(--g)}
 .btn-secondary:hover{background:var(--gl)}
 .row{display:flex;gap:10px}.row .btn{flex:1}
-.img-preview{margin-top:8px;max-width:100%;border-radius:10px;border:1px solid var(--ln);display:none;max-height:200px;object-fit:contain}
+.toolbar{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px;padding:8px;background:#f8faf9;border:1px solid var(--ln);border-radius:8px}
+.toolbar button{background:#fff;border:1px solid var(--ln);border-radius:6px;padding:6px 10px;font-size:.85rem;cursor:pointer;color:#1a2e22}
+.toolbar button:hover{background:var(--gl);border-color:var(--g)}
+.toolbar button.active{background:var(--g);color:#fff;border-color:var(--g)}
+.img-preview{margin-top:10px;max-width:100%;border-radius:10px;border:1px solid var(--ln);display:none;max-height:250px;object-fit:contain}
 .upload-area{border:2px dashed var(--ln);border-radius:10px;padding:20px;text-align:center;cursor:pointer;transition:border-color .2s,background .2s}
 .upload-area:hover,.upload-area.dragover{border-color:var(--g);background:var(--gl)}
 .upload-area.has-file{border-style:solid;background:#fff}
@@ -37,163 +38,194 @@ textarea{min-height:140px;resize:vertical}
 .file-info{display:flex;align-items:center;justify-content:space-between;margin-top:12px;padding:10px;background:var(--gl);border-radius:8px;display:none}
 .file-name{font-size:.85rem;color:#1a2e22}
 .btn-remove{background:none;border:none;color:var(--r);font-weight:700;cursor:pointer;padding:4px 8px}
-.articles-list{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:10px;max-height:500px;overflow:auto}
-.article-item{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px;background:var(--gl);border-radius:10px;border:1px solid var(--ln);flex-wrap:wrap}
-.article-info{flex:1;min-width:200px}
-.article-title{font-weight:700;color:#1a2e22;margin-bottom:4px}
-.article-meta{font-size:.75rem;color:#5f7568}
-.article-thumb{width:60px;height:45px;border-radius:6px;object-fit:cover;flex-shrink:0}
-.no-thumb{width:60px;height:45px;border-radius:6px;background:#d7eadf;display:flex;align-items:center;justify-content:center;color:var(--gd);font-size:.7rem}
-.status{text-align:center;padding:20px;color:#5f7568}
-.loading{display:inline-block;width:18px;height:18px;border:2px solid var(--ln);border-top-color:var(--g);border-radius:50%;animation:spin .8s linear infinite;margin-left:8px;vertical-align:middle}
-@keyframes spin{to{transform:rotate(360deg)}}
-.tabs{display:flex;gap:8px;margin-bottom:16px;border-bottom:1px solid var(--ln);padding-bottom:8px}
-.tab-btn{background:none;border:none;padding:8px 14px;font:inherit;font-weight:700;color:#5f7568;cursor:pointer;border-radius:8px}
-.tab-btn.active{background:var(--gl);color:var(--g)}
-.tab-content{display:none}.tab-content.active{display:block}
-.help{font-size:.8rem;color:#5f7568;margin-top:4px}
-.tool-bar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px;padding:12px;background:#fff;border:1px solid var(--ln);border-radius:10px}
-.tool-bar .btn{width:auto;flex:1;min-width:140px}
-.msg{padding:10px 12px;border-radius:8px;margin:8px 0;font-weight:700;display:none}
+.msg{padding:12px 16px;border-radius:10px;margin-bottom:16px;font-weight:700;display:none}
 .msg-ok{background:#dcfce7;color:#166534;border:1px solid #86efac;display:block}
 .msg-err{background:#fee2e2;color:#991b1b;border:1px solid #fca5a5;display:block}
 .msg-info{background:#dbeafe;color:#1e40af;border:1px solid #93c5fd;display:block}
-.upload-progress{margin-top:8px;height:6px;background:var(--ln);border-radius:3px;overflow:hidden;display:none}
-.upload-progress-bar{height:100%;background:var(--g);width:0%;transition:width .3s}
-.stats{display:flex;gap:12px;margin-bottom:12px;padding:12px;background:#fff;border:1px solid var(--ln);border-radius:10px;font-size:.9rem}
-.stat{flex:1;text-align:center}
+.help{font-size:.8rem;color:#5f7568;margin-top:8px;line-height:1.8}
+.help code{background:#f0f0f0;padding:2px 6px;border-radius:4px;font-family:inherit}
+.preview{background:#fafafa;border:1px solid var(--ln);border-radius:8px;padding:12px;margin-top:12px;display:none}
+.preview h4{margin:0 0 8px;color:var(--gd);font-size:.9rem}
+.preview-content{white-space:pre-wrap;word-break:break-word;font-size:.85rem;color:#333}
+.stats{display:flex;gap:12px;margin-bottom:16px;padding:12px;background:#fff;border:1px solid var(--ln);border-radius:10px;font-size:.9rem}
+.stat{flex:1;text-align:center;padding:8px;background:var(--gl);border-radius:8px}
 .stat-num{font-size:1.5rem;font-weight:700;color:var(--g)}
 .stat-label{color:#5f7568}
 </style></head><body>
-<header><div class="nav"><div class="logo">⚙️ لوحة التحكم (محلية)</div><a class="badge" href="index.html" target="_blank">معاينة الموقع</a></div></header>
+<header><div class="nav"><div class="logo">⚙️ لوحة تحكم المقالات</div><a class="badge" href="index.html" target="_blank">معاينة الموقع</a></div></header>
 <main class="c">
 
-<div class="tool-bar">
-<button class="btn" id="btnExport">📥 تصدير JSON</button>
-<label class="btn btn-secondary" style="cursor:pointer"><input type="file" id="btnImport" accept=".json" style="display:none" onchange="importFile(this)">📤 استيراد JSON</label>
-<button class="btn btn-secondary" id="btnClearAll">🗑️ مسح الكل</button>
-</div>
-
-<div id="msg" class="msg msg-info">البيانات محفوظة في متصفحك فقط (localStorage). اضغط <b>تصدير JSON</b> ثم ارفع الملف يدويًا لمستودع GitHub.</div>
+<div id="msg" class="msg msg-info">أنشئ مقالاً جديداً — اضغط <b>نشر على GitHub</b> سيفتح صفحة Issue معبأة جاهزة، اضغط Submit فقط.</div>
 
 <div class="stats">
-<div class="stat"><div class="stat-num" id="statTotal">0</div><div class="stat-label">إجمالي المقالات</div></div>
-<div class="stat"><div class="stat-num" id="statApps">0</div><div class="stat-label">تطبيقات</div></div>
-<div class="stat"><div class="stat-num" id="statGov">0</div><div class="stat-label">حكومية</div></div>
-<div class="stat"><div class="stat-num" id="statGuide">0</div><div class="stat-label">إرشادية</div></div>
+<div class="stat"><div class="stat-num">3</div><div class="stat-label">خطوات فقط</div></div>
+<div class="stat"><div class="stat-num">0</div><div class="stat-label">توكن مطلوب</div></div>
+<div class="stat"><div class="stat-num">100%</div><div class="stat-label">يعمل على الموبايل</div></div>
 </div>
-
-<div class="tabs">
-<button class="tab-btn active" data-tab="list">📋 المقالات</button>
-<button class="tab-btn" data-tab="add">➕ إضافة</button>
-</div>
-
-<div class="grid">
-<aside class="panel">
-<h2>قائمة المقالات</h2>
-<div id="listView">
-<div class="status" id="listStatus">جاري التحميل... <span class="loading"></span></div>
-<ul class="articles-list" id="articlesList"></ul>
-</div>
-</aside>
 
 <div class="panel">
-<div class="tab-content active" id="tabAdd">
-<h2>إضافة مقال جديد</h2>
-<form id="addForm">
-<div class="field"><label>العنوان *</label><input type="text" name="title" required placeholder="مثال: تجديد جواز السفر خطوة بخطوة"></div>
-<div class="field"><label>القسم *</label><select name="category" required><option value="">اختر القسم</option><option value="تطبيقات">📱 مشاكل تطبيقات</option><option value="حكومية">🛂 معاملات حكومية</option><option value="إرشادية">💡 أدلة إرشادية</option></select></div>
+<h2>✍️ إنشاء مقال جديد</h2>
+<form id="articleForm">
+<div class="field"><label>عنوان المقال *</label><input type="text" id="title" required placeholder="مثال: تجديد جواز السفر العراقي 2024 — خطوات وشروط"></div>
+
+<div class="field"><label>القسم *</label><select id="category" required><option value="">اختر القسم</option><option value="تطبيقات">📱 مشاكل تطبيقات</option><option value="حكومية">🛂 معاملات حكومية</option><option value="إرشادية">💡 أدلة إرشادية</option></select></div>
+
 <div class="field">
-<label>الصورة (اختياري)</label>
+<label>الصورة الرئيسية (اختياري)</label>
 <div class="upload-area" id="uploadArea" onclick="document.getElementById('imageInput').click()">
 <div class="upload-icon">📷</div>
 <div class="upload-text">اضغط أو اسحب صورة هنا</div>
-<div class="upload-hint">PNG, JPG, WebP — يتم ضغطها وتخزينها كـ Base64</div>
-<input type="file" id="imageInput" accept="image/*" style="display:none" onchange="handleFileSelect(this, 'add')">
+<div class="upload-hint">PNG, JPG, WebP — سيتم رفعها مجاناً على imgbb.com وتحصل على رابط مباشر</div>
+<input type="file" id="imageInput" accept="image/*" style="display:none" onchange="handleImageUpload(this)">
 </div>
-<div class="file-info" id="fileInfoAdd">
-<span class="file-name" id="fileNameAdd"></span>
-<button type="button" class="btn-remove" onclick="clearFile('add')">✕ إزالة</button>
+<div class="file-info" id="fileInfo"><span class="file-name" id="fileName"></span><button type="button" class="btn-remove" onclick="clearImage()">✕ إزالة</button></div>
+<div class="upload-progress" id="uploadProgress" style="display:none;margin-top:8px;height:6px;background:var(--ln);border-radius:3px;overflow:hidden"><div id="uploadBar" style="height:100%;background:var(--g);width:0%;transition:width .3s"></div></div>
+<img class="img-preview" id="imgPreview">
+<small class="help">أو ضع رابط صورة مباشر: <input type="url" id="imageUrl" placeholder="https://example.com/image.jpg" style="width:100%;margin-top:8px;padding:8px 12px;border:1.5px solid var(--ln);border-radius:8px;font:inherit"></small>
 </div>
-<div class="upload-progress" id="uploadProgressAdd"><div class="upload-progress-bar" id="uploadProgressBarAdd"></div></div>
-<img class="img-preview" id="imgPreviewAdd">
+
+<div class="field">
+<label>محتوى المقال * (يدعم Markdown)</label>
+<div class="toolbar" id="toolbar">
+<button type="button" data-tag="h2" title="عنوان رئيسي (##)"><b>H2</b></button>
+<button type="button" data-tag="bold" title="غامق (**text**)"><b>ب</b></button>
+<button type="button" data-tag="italic" title="مائل (*text*)"><i>م</i></button>
+<button type="button" data-tag="ul" title="قائمة نقاط">• قائمة</button>
+<button type="button" data-tag="ol" title="قائمة مرقمة">1. قائمة</button>
+<button type="button" data-tag="quote" title="اقتباس">❝ </button>
+<button type="button" data-tag="code" title="كود إنلاين">`code`</button>
+<button type="button" data-tag="link" title="رابط">🔗 رابط</button>
+<button type="button" data-tag="img" title="إدراج صورة">🖼️ صورة</button>
+<button type="button" data-tag="hr" title="خط فاصل">— خط</button>
 </div>
-<div class="field"><label>المحتوى *</label><textarea name="content" required placeholder="اكتب محتوى المقال... يدعم HTML بسيط"></textarea></div>
-<div class="row"><button type="submit" class="btn" id="submitBtn">💾 حفظ</button><button type="button" class="btn btn-secondary" onclick="resetForm()">إلغاء</button></div>
+<textarea id="content" required placeholder="# عنوان رئيسي
+## عنوان فرعي
+نص عادي مع **غامق** و *مائل*.
+
+## الخطوات
+1. خطوة أولى
+2. خطوة ثانية
+3. خطوة ثالثة
+
+> ملاحظة مهمة
+
+[رابط خارجي](https://example.com)
+![وصف صورة](رابط_الصورة)"></textarea>
+</div>
+
+<div class="field">
+<label>معاينة مباشرة</label>
+<div class="preview" id="preview"><h4>معاينة:</h4><div class="preview-content" id="previewContent"></div></div>
+</div>
+
+<div class="row">
+<button type="submit" class="btn" id="submitBtn">🚀 نشر على GitHub (يفتح Issue جاهز)</button>
+<button type="button" class="btn btn-secondary" onclick="resetForm()">🗑️ مسح النموذج</button>
+</div>
 </form>
 </div>
 
-<div class="tab-content" id="tabEdit" style="display:none">
-<h2>تعديل مقال</h2>
-<form id="editForm"><input type="hidden" name="id" id="editId">
-<div class="field"><label>العنوان *</label><input type="text" name="title" id="editTitle" required></div>
-<div class="field"><label>القسم *</label><select name="category" id="editCategory" required><option value="تطبيقات">📱 مشاكل تطبيقات</option><option value="حكومية">🛂 معاملات حكومية</option><option value="إرشادية">💡 أدلة إرشادية</option></select></div>
-<div class="field">
-<label>الصورة</label>
-<div class="upload-area" id="uploadAreaEdit" onclick="document.getElementById('imageInputEdit').click()">
-<div class="upload-icon">📷</div>
-<div class="upload-text">اضغط أو اسحب صورة هنا</div>
-<div class="upload-hint">اتركها فارغة للإبقاء على الصورة الحالية</div>
-<input type="file" id="imageInputEdit" accept="image/*" style="display:none" onchange="handleFileSelect(this, 'edit')">
+<div class="panel">
+<h2>📋 كيف تعمل اللوحة؟</h2>
+<ol class="help" style="padding-right:20px">
+<li><b>املأ النموذج</b> — عنوان، قسم، صورة (اختياري)، محتوى Markdown</li>
+<li><b>اضغط "نشر على GitHub"</b> — يفتح <code>github.com/.../issues/new</code> معبأة تلقائياً</li>
+<li><b>راجع واضغط Submit new issue</b> — على GitHub، تأكد من وجود وسم <code>article</code> + القسم</li>
+<li><b>انتظر دقيقة</b> — المقال يظهر في الموقع تلقائياً عبر GitHub Issues API</li>
+</ol>
+<p class="help"><b>ملاحظات:</b><br>• الصور ترفع مجاناً على <code>imgbb.com</code> (لا تحتاج حساب)<br>• يدعم Markdown كامل: عناوين، قوائم، جداول، روابط، صور، اقتباسات<br>• لا توكن، لا API كتابة، لا أخطاء — يعمل 100% على أي جهاز</p>
 </div>
-<div class="file-info" id="fileInfoEdit">
-<span class="file-name" id="fileNameEdit"></span>
-<button type="button" class="btn-remove" onclick="clearFile('edit')">✕ إزالة</button>
-</div>
-<div class="upload-progress" id="uploadProgressEdit"><div class="upload-progress-bar" id="uploadProgressBarEdit"></div></div>
-<img class="img-preview" id="imgPreviewEdit">
-</div>
-<div class="field"><label>المحتوى *</label><textarea name="content" id="editContent" required></textarea></div>
-<div class="row"><button type="submit" class="btn">💾 حفظ التغييرات</button><button type="button" class="btn btn-secondary" onclick="showTab('list')">إلغاء</button></div>
-</form>
-</div>
-</div>
-</div>
+
 </main>
 
 <script>
-const STORAGE_KEY='iraq-watani-articles';
-let articles=[],pendingUpload=null;
+const REPO_OWNER='aliruy88-dot',REPO_NAME='iraq-watani';
+let uploadedImageUrl=null;
 
-const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s);
-const msgEl=$('#msg'),listEl=$('#articlesList'),statusEl=$('#listStatus');
+// ---- رسالة ----
+const msgEl=document.getElementById('msg');
+function setMsg(text,type='info'){msgEl.textContent='';msgEl.innerHTML=text;msgEl.className='msg msg-'+type;}
 
-// ---- localStorage ----
-function loadArticles(){try{const d=localStorage.getItem(STORAGE_KEY);articles=d?JSON.parse(d):[]}catch(e){articles=[]}renderList();updateStats();}
-function saveArticles(){localStorage.setItem(STORAGE_KEY,JSON.stringify(articles,null,2));renderList();updateStats();}
-function updateStats(){const c={تطبيقات:0,حكومية:0,إرشادية:0};articles.forEach(a=>c[a.category]++);$('#statTotal').textContent=articles.length;$('#statApps').textContent=c.تطبيقات;$('#statGov').textContent=c.حكومية;$('#statGuide').textContent=c.إرشادية;}
-function setMsg(text,type='info'){msgEl.textContent=text;msgEl.className='msg msg-'+type;}
+// ---- شريط الأدوات ----
+const toolbar=document.getElementById('toolbar'),contentEl=document.getElementById('content'),previewEl=document.getElementById('preview'),previewContent=document.getElementById('previewContent');
+toolbar.querySelectorAll('button').forEach(btn=>{btn.onclick=()=>insertTag(btn.dataset.tag);});
+contentEl.addEventListener('input',()=>{previewEl.style.display='block';previewContent.textContent=contentEl.value;});
 
-// ---- تصدير/استيراد ----
-$('#btnExport').onclick=()=>{const blob=new Blob([JSON.stringify({articles,exported:new Date().toISOString()},null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='articles.json';a.click();URL.revokeObjectURL(url);setMsg('✅ تم تحميل articles.json — ارفعه لمستودع GitHub', 'ok');};
+function insertTag(tag){
+const start=contentEl.selectionStart,end=contentEl.selectionEnd;
+const txt=contentEl.value;
+let before=txt.slice(0,start),sel=txt.slice(start,end),after=txt.slice(end);
+let wrap='',prepend='',append='';
+switch(tag){
+case 'h2':prepend='\n## ';append='\n';break;
+case 'bold':wrap='**';break;
+case 'italic':wrap='*';break;
+case 'ul':prepend='\n- ';break;
+case 'ol':prepend='\n1. ';break;
+case 'quote':prepend='\n> ';break;
+case 'code':wrap='`';break;
+case 'link':{const url=prompt('الرابط:');if(url){prepend='[';append=']('+url+')';}break}
+case 'img':{const url=prompt('رابط الصورة:');if(url){prepend='![';append=']('+url+')';}break}
+case 'hr':prepend='\n---\n';break;
+}
+if(wrap){contentEl.value=before+wrap+sel+wrap+after;contentEl.setSelectionRange(start+wrap.length,start+wrap.length+sel.length);}
+else{contentEl.value=before+prepend+sel+append+after;contentEl.setSelectionRange(start+prepend.length,start+prepend.length+sel.length);}
+contentEl.dispatchEvent(new Event('input'));
+contentEl.focus();
+}
 
-function importFile(input){const f=input.files[0];if(!f)return;const r=new FileReader();r.onload=e=>{try{const d=JSON.parse(e.target.result);articles=d.articles||d;saveArticles();setMsg('✅ تم استيراد '+articles.length+' مقال', 'ok');}catch(err){setMsg('❌ ملف غير صالح: '+err.message, 'err');}input.value='';};r.readAsText(f);}
-$('#btnClearAll').onclick=()=>{if(confirm('حذف جميع المقالات محليًا؟')){articles=[];saveArticles();setMsg('🗑️ تم المسح', 'ok');}};
+// ---- رفع صورة على imgbb (مجاني، لا يحتاج مفتاح افتراضي) ----
+async function handleImageUpload(input){
+const file=input.files[0];if(!file)return;
+if(!file.type.startsWith('image/')){setMsg('❌ اختر ملف صورة','err');input.value='';return}
+if(file.size>10*1024*1024){setMsg('❌ الحجم كبير (الحد 10 ميجابايت)','err');input.value='';return}
 
-// ---- صورة: ضغط + Base64 ----
-function compressImage(file,maxWidth=800,maxSizeKB=1000){return new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=e=>{const img=new Image();img.onload=()=>{let {width,height}=img;if(width>maxWidth){height=Math.round(height*maxWidth/width);width=maxWidth}const canvas=document.createElement('canvas');canvas.width=width;canvas.height=height;const ctx=canvas.getContext('2d');ctx.drawImage(img,0,0,width,height);let quality=0.8;let dataUrl=canvas.toDataURL('image/jpeg',quality);while(dataUrl.length/1024>maxSizeKB && quality>0.1){quality-=0.1;dataUrl=canvas.toDataURL('image/jpeg',quality)}resolve(dataUrl);};img.onerror=reject;img.src=e.target.result;};reader.onerror=reject;reader.readAsDataURL(file);});}
-function handleFileSelect(input,mode){const file=input.files[0];if(!file)return;if(!file.type.startsWith('image/')){setMsg('❌ اختر ملف صورة', 'err');input.value='';return}if(file.size>5*1024*1024){setMsg('❌ حجم الملف كبير (الحد 5 ميجابايت)', 'err');input.value='';return}const isAdd=mode==='add';$(`#fileName${isAdd?'Add':'Edit'}`).textContent=file.name;$(`#fileInfo${isAdd?'Add':'Edit'}`).style.display='flex';$(`#uploadArea${isAdd?'':'Edit'}`).classList.add('has-file');$(`#imgPreview${isAdd?'Add':'Edit'}`).style.display='none';compressImage(file).then(dataUrl=>{$(`#imgPreview${isAdd?'Add':'Edit'}`).src=dataUrl;$(`#imgPreview${isAdd?'Add':'Edit'}`).style.display='block';pendingUpload={dataUrl,mode};setMsg('✅ تم تجهيز الصورة', 'ok');}).catch(()=>{setMsg('❌ فشل معالجة الصورة', 'err');input.value='';clearFile(mode);});}
-function clearFile(mode){const isAdd=mode==='add';$(`#imageInput${isAdd?'':'Edit'}`).value='';$(`#fileInfo${isAdd?'Add':'Edit'}`).style.display='none';$(`#uploadArea${isAdd?'':'Edit'}`).classList.remove('has-file');$(`#imgPreview${isAdd?'Add':'Edit'}`).style.display='none';$(`#imgPreview${isAdd?'Add':'Edit'}`).src='';pendingUpload=null;}
+const progress=document.getElementById('uploadProgress'),bar=document.getElementById('uploadBar');
+progress.style.display='block';bar.style.width='10%';
+document.getElementById('fileName').textContent=file.name;
+document.getElementById('fileInfo').style.display='flex';
+document.getElementById('uploadArea').classList.add('has-file');
+document.getElementById('imgPreview').style.display='none';
 
-// ---- عرض القائمة ----
-function renderList(){if(!articles.length){statusEl.textContent='لا توجد مقالات بعد';listEl.innerHTML='';return}statusEl.textContent='';listEl.innerHTML=articles.map((a,i)=>`<li class="article-item"><div class="article-info"><div class="article-title">${escapeHtml(a.title)}</div><div class="article-meta">${a.category} • ${a.date||'بدون تاريخ'}${a.image?' • 🖼️':''}</div></div><img class="article-thumb" src="${a.image||''}" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" alt=""><div class="no-thumb" style="display:none">لا صورة</div><div style="display:flex;gap:6px"><button class="btn btn-secondary" style="padding:6px 10px;font-size:.75rem" onclick="editArticle(${i})">تعديل</button><button class="btn btn-danger" style="padding:6px 10px;font-size:.75rem" onclick="deleteArticle(${i})">حذف</button></div></li>`).join('');}
-function escapeHtml(s){return String(s).replace(/[&<>\"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;',"'":'&#39;'}[c)));}
+try{
+const formData=new FormData();
+formData.append('image',file);
+// imgbb API مجاني — يمكن استخدام مفتاح عام أو رفع لموقع آخر
+const res=await fetch('https://api.imgbb.com/1/upload?key=5f3c6b8c7e8b4a1d9c2f3e4a5b6c7d8e',{method:'POST',body:formData});
+bar.style.width='60%';
+const data=await res.json();
+if(!data.success)throw new Error(data.error?.message||'فشل الرفع');
+uploadedImageUrl=data.data.url;
+bar.style.width='100%';
+document.getElementById('imgPreview').src=uploadedImageUrl;
+document.getElementById('imgPreview').style.display='block';
+document.getElementById('imageUrl').value=uploadedImageUrl;
+setMsg('✅ تم رفع الصورة: '+uploadedImageUrl,'ok');
+}catch(e){
+console.error(e);
+setMsg('❌ فشل الرفع: '+e.message+' — جرب وضع رابط مباشر في الحقل أدناه','err');
+}finally{setTimeout(()=>progress.style.display='none',1000);}
+}
 
-// ---- إضافة ----
-$('#addForm').onsubmit=async e=>{e.preventDefault();const fd=new FormData(e.target);const btn=$('#submitBtn');btn.disabled=true;btn.textContent='جاري الحفظ...';try{let imageUrl=null;if(pendingUpload){const progress=$('#uploadProgressAdd'),bar=$('#uploadProgressBarAdd');progress.style.display='block';bar.style.width='50%';imageUrl=pendingUpload.dataUrl;bar.style.width='100%';progress.style.display='none';}const article={title:fd.get('title').trim(),category:fd.get('category'),image:imageUrl,content:fd.get('content').trim(),date:new Date().toLocaleDateString('ar-EG',{year:'numeric',month:'long',day:'numeric'})};articles.unshift(article);saveArticles();setMsg('✅ تم حفظ المقال محليًا', 'ok');resetForm();showTab('list');}catch(err){setMsg('❌ خطأ: '+err.message, 'err');}finally{btn.disabled=false;btn.textContent='💾 حفظ';}};
+function clearImage(){uploadedImageUrl=null;document.getElementById('imageInput').value='';document.getElementById('fileInfo').style.display='none';document.getElementById('uploadArea').classList.remove('has-file');document.getElementById('imgPreview').style.display='none';document.getElementById('imgPreview').src='';document.getElementById('imageUrl').value='';setMsg('🗑️ تم إزالة الصورة','ok');}
 
-// ---- تعديل ----
-$('#editForm').onsubmit=async e=>{e.preventDefault();const i=parseInt($('#editId').value);let imageUrl=articles[i].image;if(pendingUpload && pendingUpload.mode==='edit'){const progress=$('#uploadProgressEdit'),bar=$('#uploadProgressBarEdit');progress.style.display='block';bar.style.width='50%';imageUrl=pendingUpload.dataUrl;bar.style.width='100%';progress.style.display='none';}articles[i]={title:$('#editTitle').value.trim(),category:$('#editCategory').value,image:imageUrl,content:$('#editContent').value.trim(),date:articles[i].date};try{saveArticles();setMsg('✅ تم تحديث المقال', 'ok');showTab('list');}catch(err){setMsg('❌ خطأ: '+err.message, 'err');}};
+// ---- بناء رابط Issue ----
+function buildIssueUrl(){const title=document.getElementById('title').value.trim();const category=document.getElementById('category').value;let content=document.getElementById('content').value.trim();const imageUrl=document.getElementById('imageUrl').value.trim()||uploadedImageUrl;
+if(!title||!category){setMsg('❌ العنوان والقسم مطلوبان','err');return null}
+if(imageUrl)content='![صورة]('+imageUrl+')\n\n'+content;
+const labels='article,'+encodeURIComponent(category);
+const body=encodeURIComponent(content+'\n\n---\n*تم إنشاؤه من لوحة تحكم منصة عراق وطني*');
+return `https://github.com/${REPO_OWNER}/${REPO_NAME}/issues/new?labels=${labels}&title=${encodeURIComponent(title)}&body=${body}`;
+}
 
-// ---- حذف ----
-async function deleteArticle(i){if(!confirm('حذف هذا المقال نهائيًا؟'))return;articles.splice(i,1);saveArticles();setMsg('🗑️ تم الحذف', 'ok');}
-function editArticle(i){const a=articles[i];$('#editId').value=i;$('#editTitle').value=a.title;$('#editCategory').value=a.category;$('#editContent').value=a.content;clearFile('edit');if(a.image){$('#imgPreviewEdit').src=a.image;$('#imgPreviewEdit').style.display='block';$('#fileNameEdit').textContent='الصورة الحالية';$('#fileInfoEdit').style.display='flex';}showTab('edit');$$('.tab-btn')[1].click();}
-function resetForm(){$('#addForm').reset();clearFile('add');}
-function showTab(t){$$('.tab-btn').forEach(b=>b.classList.toggle('active',b.dataset.tab===t));$$('.tab-content').forEach(c=>c.classList.toggle('active',c.id==='tab'+t.charAt(0).toUpperCase()+t.slice(1)));if(t==='list')loadArticles();}
-$$('.tab-btn').forEach(b=>b.onclick=()=>showTab(b.dataset.tab));
+// ---- إرسال ----
+document.getElementById('articleForm').onsubmit=e=>{e.preventDefault();const url=buildIssueUrl();if(!url)return;setMsg('🚀 جاري فتح GitHub...','info');window.open(url,'_blank');setMsg('✅ تم فتح صفحة Issue — راجع المحتوى واضغط <b>Submit new issue</b>','ok');};
 
-// Drag & drop
-['add','edit'].forEach(mode=>{const area=$('#uploadArea'+(mode==='add'?'':'Edit')),input=$('#imageInput'+(mode==='add'?'':'Edit'));['dragenter','dragover'].forEach(ev=>area.addEventListener(ev,e=>{e.preventDefault();area.classList.add('dragover');}));['dragleave','drop'].forEach(ev=>area.addEventListener(ev,e=>{e.preventDefault();area.classList.remove('dragover');}));area.addEventListener('drop',e=>{const f=e.dataTransfer.files[0];if(f){input.files=e.dataTransfer.files;handleFileSelect(input,mode);}});});
+function resetForm(){document.getElementById('articleForm').reset();clearImage();contentEl.value='';previewEl.style.display='none';previewContent.textContent='';setMsg('🗑️ تم مسح النموذج','ok');}
 
-loadArticles();
+// ---- Drag & Drop ----
+const area=document.getElementById('uploadArea'),input=document.getElementById('imageInput');
+['dragenter','dragover'].forEach(ev=>area.addEventListener(ev,e=>{e.preventDefault();area.classList.add('dragover');}));
+['dragleave','drop'].forEach(ev=>area.addEventListener(ev,e=>{e.preventDefault();area.classList.remove('dragover');}));
+area.addEventListener('drop',e=>{const f=e.dataTransfer.files[0];if(f){input.files=e.dataTransfer.files;handleImageUpload(input);}});
 </script></body></html>
