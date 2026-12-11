@@ -1,48 +1,282 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex,nofollow">
-<title>لوحة التحكم</title>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+<title>لوحة تحكم المقالات - منصة عراق وطني</title>
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:Cairo,sans-serif;background:#f2faf5;color:#1a2e22;line-height:1.8;padding:12px}
-.w{max-width:700px;margin:auto}h1{color:#14532d;text-align:center}
-.box{background:#fff;border:1px solid #d7eadf;border-radius:14px;padding:16px;margin:14px 0}
-input,textarea{width:100%;padding:11px;border:1.5px solid #d7eadf;border-radius:12px;font:inherit;margin:6px 0 10px}
-button{background:#15803d;color:#fff;border:0;border-radius:12px;padding:11px 18px;font:inherit;font-weight:700;cursor:pointer}
-button.d{background:#dc2626;padding:6px 14px;font-size:.85rem}
-.n{border-bottom:1px dashed #d7eadf;padding:10px 0}.n small{color:#6b7f72}
-#msg{text-align:center;font-weight:700;min-height:28px}
-</style></head><body><div class="w">
-<h1>🛠 لوحة التحكم</h1><div id="msg"></div>
-<div class="box"><b>مفتاح GitHub (Token)</b>
-<input id="tk" type="password" placeholder="الصق المفتاح هنا (يُحفظ على جهازك فقط)">
-<button onclick="saveTok()">حفظ المفتاح وتحميل الأخبار</button></div>
-<div class="box"><b>إضافة خبر</b>
-<input id="t" placeholder="عنوان الخبر"><textarea id="x" rows="4" placeholder="نص الخبر"></textarea>
-<button onclick="add()">نشر الخبر</button></div>
-<div class="box"><b>الأخبار الحالية</b><div id="l"></div></div>
+:root{--g:#15803d;--gd:#14532d;--gl:#e6f6ec;--bg:#f2faf5;--ln:#d7eadf;--r:#dc2626}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',Tahoma,Arial,sans-serif;background:var(--bg);color:#1a2e22;line-height:1.6;min-height:100vh}
+.c{max-width:800px;margin:auto;padding:16px}
+header{background:#fff;border-bottom:3px solid var(--g);position:sticky;top:0;z-index:9;padding:12px 0}
+.nav{display:flex;justify-content:space-between;align-items:center;max-width:800px;margin:auto;padding:0 12px}
+.logo{font-weight:700;font-size:1.2rem;color:var(--gd)}
+main{padding:24px 0}
+.panel{background:#fff;border-radius:14px;padding:16px;border:1px solid var(--ln);box-shadow:0 2px 8px #14532d10;margin-bottom:16px}
+.panel h2{margin:0 0 16px;padding-bottom:10px;border-bottom:1px solid var(--ln);color:var(--gd);font-size:1.1rem}
+.field{margin-bottom:14px;position:relative}
+label{display:block;margin-bottom:6px;font-weight:700;font-size:.9rem}
+input,select,textarea{width:100%;padding:12px;border:1.5px solid var(--ln);border-radius:10px;font:inherit;background:#fff}
+input:focus,select:focus,textarea:focus{border-color:var(--g);outline:0}
+input.error,select.error,textarea.error{border-color:var(--r)}
+.error-msg{font-size:.75rem;color:var(--r);margin-top:4px;display:none}
+.field.has-error .error-msg{display:block}
+textarea{min-height:160px;resize:vertical;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.9rem}
+.btn{background:var(--g);color:#fff;border:0;border-radius:10px;padding:14px;font:inherit;font-weight:700;cursor:pointer;width:100%;font-size:1rem}
+.btn:hover{background:var(--gd)}
+.btn-secondary{background:#fff;color:var(--g);border:1.5px solid var(--g)}
+.btn-secondary:hover{background:var(--gl)}
+.row{display:flex;gap:10px}.row .btn{flex:1}
+.toolbar{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px;padding:8px;background:#f8faf9;border:1px solid var(--ln);border-radius:8px}
+.toolbar button{background:#fff;border:1px solid var(--ln);border-radius:6px;padding:6px 10px;font-size:.85rem;cursor:pointer;min-width:44px}
+.toolbar button:hover{background:var(--gl);border-color:var(--g)}
+.img-preview{margin-top:10px;max-width:100%;border-radius:10px;border:1px solid var(--ln);display:none;max-height:250px;object-fit:contain}
+.upload-area{border:2px dashed var(--ln);border-radius:10px;padding:20px;text-align:center;cursor:pointer}
+.upload-area:hover,.upload-area.dragover{border-color:var(--g);background:var(--gl)}
+.upload-icon{font-size:2.5rem;margin-bottom:8px}
+.upload-text{font-weight:700}
+.upload-hint{font-size:.8rem;color:#5f7568;margin-top:4px}
+.file-info{display:flex;justify-content:space-between;margin-top:12px;padding:10px;background:var(--gl);border-radius:8px;display:none}
+.btn-remove{background:none;border:none;color:var(--r);font-weight:700;cursor:pointer}
+.upload-progress{margin-top:8px;height:6px;background:var(--ln);border-radius:3px;overflow:hidden;display:none}
+.upload-progress-bar{height:100%;background:var(--g);width:0%;transition:width .3s}
+.msg{padding:12px 16px;border-radius:10px;margin-bottom:16px;font-weight:700;display:none}
+.msg-ok{background:#dcfce7;color:#166534;border:1px solid #86efac;display:block}
+.msg-err{background:#fee2e2;color:#991b1b;border:1px solid #fca5a5;display:block}
+.msg-info{background:#dbeafe;color:#1e40af;border:1px solid #93c5fd;display:block}
+.preview{background:#fafafa;border:1px solid var(--ln);border-radius:8px;padding:12px;margin-top:12px;display:none}
+.preview h4{margin:0 0 8px;color:var(--gd);font-size:.9rem}
+.preview-content{white-space:pre-wrap;word-break:break-word;font-size:.85rem;color:#333;line-height:1.7}
+.help{font-size:.8rem;color:#5f7568;margin-top:8px;line-height:1.8}
+.help code{background:#f0f0f0;padding:2px 6px;border-radius:4px}
+.articles-list{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:10px;max-height:400px;overflow:auto}
+.article-item{display:flex;justify-content:space-between;gap:12px;padding:12px;background:var(--gl);border-radius:10px;border:1px solid var(--ln);flex-wrap:wrap}
+.article-info{flex:1;min-width:200px}
+.article-title{font-weight:700;margin-bottom:4px}
+.article-meta{font-size:.75rem;color:#5f7568}
+.article-actions{display:flex;gap:6px}
+.btn-sm{padding:6px 10px;font-size:.75rem}
+@media(max-width:600px){.toolbar button{padding:6px 8px;font-size:.8rem;min-width:40px}}
+</style></head><body>
+<header><div class="nav"><div class="logo">⚙️ لوحة تحكم المقالات</div><a class="logo" href="index.html" target="_blank">معاينة الموقع</a></div></header>
+<main class="c">
+
+<div id="msg" class="msg msg-info">البيانات تُحفظ في متصفحك (localStorage). اضغط <b>تصدير JSON</b> ثم ارفع الملف لمستودعك يدوياً.</div>
+
+<div class="panel">
+<h2>📤 تصدير / استيراد</h2>
+<div class="row">
+<button class="btn" id="btnExport">📥 تصدير JSON</button>
+<label class="btn btn-secondary" style="cursor:pointer;text-align:center"><input type="file" id="btnImport" accept=".json" style="display:none" onchange="importFile(this)">📤 استيراد JSON</label>
 </div>
+<p class="help">الملف المصدّر <code>articles.json</code> يُرفع يدوياً لمستودع GitHub (أو أي استضافة ثابتة) ليقرأه <code>index.html</code>.</p>
+</div>
+
+<div class="panel">
+<h2>✍️ إنشاء مقال جديد</h2>
+<form id="articleForm" novalidate>
+<div class="field" id="f-title">
+<label>عنوان المقال *</label>
+<input type="text" id="title" required placeholder="مثال: تجديد جواز السفر العراقي 2024">
+<div class="error-msg">العنوان مطلوب</div>
+</div>
+
+<div class="field" id="f-category">
+<label>القسم *</label>
+<select id="category" required>
+<option value="">اختر القسم</option>
+<option value="تطبيقات">📱 مشاكل تطبيقات</option>
+<option value="حكومية">🛂 معاملات حكومية</option>
+<option value="إرشادية">💡 أدلة إرشادية</option>
+</select>
+<div class="error-msg">اختر قسماً</div>
+</div>
+
+<div class="field" id="f-image">
+<label>الصورة الرئيسية (اختياري)</label>
+<div class="upload-area" id="uploadArea" onclick="document.getElementById('imageInput').click()">
+<div class="upload-icon">📷</div>
+<div class="upload-text">اضغط أو اسحب صورة</div>
+<div class="upload-hint">PNG, JPG, WebP — حد 5 ميغا — ترفع على imgbb وتحوّل لرابط</div>
+<input type="file" id="imageInput" accept="image/*" style="display:none" onchange="handleImageUpload(this)">
+</div>
+<div class="file-info" id="fileInfo"><span class="file-name" id="fileName"></span><button type="button" class="btn-remove" onclick="clearImage()">✕ إزالة</button></div>
+<div class="upload-progress" id="uploadProgress"><div id="uploadBar" class="upload-progress-bar"></div></div>
+<img class="img-preview" id="imgPreview">
+<small class="help">أو رابط مباشر: <input type="url" id="imageUrl" placeholder="https://example.com/img.jpg" style="width:100%;margin-top:8px;padding:8px 12px;border:1.5px solid var(--ln);border-radius:8px;font:inherit"></small>
+</div>
+
+<div class="field" id="f-content">
+<label>محتوى المقال * (Markdown)</label>
+<div class="toolbar" id="toolbar">
+<button type="button" data-tag="h2" title="عنوان رئيسي (##)"><b>H2</b></button>
+<button type="button" data-tag="h3" title="عنوان فرعي (###)"><b>H3</b></button>
+<button type="button" data-tag="bold" title="غامق"><b>ب</b></button>
+<button type="button" data-tag="italic" title="مائل"><i>م</i></button>
+<button type="button" data-tag="ul" title="قائمة نقاط">• قائمة</button>
+<button type="button" data-tag="ol" title="قائمة مرقمة">1. قائمة</button>
+<button type="button" data-tag="quote" title="اقتباس">❝ </button>
+<button type="button" data-tag="code" title="كود">`code`</button>
+<button type="button" data-tag="link" title="رابط">🔗 رابط</button>
+<button type="button" data-tag="img" title="صورة">🖼️ صورة</button>
+<button type="button" data-tag="hr" title="خط فاصل">— خط</button>
+</div>
+<textarea id="content" required placeholder="# عنوان
+## خطوات
+1. خطوة
+2. خطوة
+
+> ملاحظة
+
+[رابط](https://example.com)"></textarea>
+<div class="error-msg">المحتوى مطلوب</div>
+</div>
+
+<div class="field">
+<label>معاينة مباشرة</label>
+<div class="preview" id="preview"><h4>معاينة:</h4><div class="preview-content" id="previewContent"></div></div>
+</div>
+
+<div class="row">
+<button type="submit" class="btn" id="saveBtn">💾 حفظ محلياً</button>
+<button type="button" class="btn btn-secondary" id="clearBtn">🗑️ مسح</button>
+</div>
+</form>
+</div>
+
+<div class="panel">
+<h2>📋 المقالات المحفوظة محلياً</h2>
+<div id="listEmpty" style="text-align:center;color:#5f7568;padding:20px;display:none">لا توجد مقالات بعد</div>
+<ul class="articles-list" id="articlesList"></ul>
+</div>
+
+</main>
+
 <script>
-var API='https://api.github.com/repos/aliruy88-dot/iraq-watani/contents/news.json',list=[],sha='';
-function $(i){return document.getElementById(i)}
-function msg(m,ok){var e=$('msg');e.textContent=m;e.style.color=ok?'#15803d':'#dc2626'}
-function H(){return{Authorization:'Bearer '+localStorage.getItem('gt'),Accept:'application/vnd.github+json'}}
-function enc(s){return btoa(unescape(encodeURIComponent(s)))}
-function dec(s){return decodeURIComponent(escape(atob(s.replace(/
-/g,''))))}
-function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
-function saveTok(){var v=$('tk').value.trim();if(v){localStorage.setItem('gt',v);$('tk').value=''}load()}
-function load(){
-if(!localStorage.getItem('gt')){msg('أدخل المفتاح أولًا',0);return}
-fetch(API+'?ref=main&t='+Date.now(),{headers:H()}).then(function(r){if(!r.ok)throw r.status;return r.json()}).then(function(j){
-sha=j.sha;list=JSON.parse(dec(j.content));show();msg('تم التحميل ✓',1)}).catch(function(e){msg('فشل التحميل (رمز '+e+') تأكد من المفتاح وصلاحياته',0)})}
-function show(){$('l').innerHTML=list.length?list.map(function(n,i){return '<div class="n"><b>'+esc(n.title)+'</b><br><small>'+esc(n.date)+'</small><p>'+esc(n.text)+'</p><button class="d" onclick="del('+i+')">حذف</button></div>'}).join(''):'لا توجد أخبار.'}
-function save(m){
-return fetch(API,{method:'PUT',headers:H(),body:JSON.stringify({message:m,content:enc(JSON.stringify(list,null,2)),sha:sha,branch:'main'})}).then(function(r){if(!r.ok)throw r.status;return r.json()}).then(function(j){sha=j.content.sha;show();msg('تم الحفظ ✓ يظهر في الموقع بعد دقيقة تقريبًا',1)}).catch(function(e){msg('فشل الحفظ (رمز '+e+')',0);load()})}
-function add(){var t=$('t').value.trim(),x=$('x').value.trim();if(!t||!x){msg('اكتب العنوان والنص',0);return}
-list.unshift({id:Date.now(),title:t,text:x,date:new Date().toLocaleDateString('ar-IQ')});
-save('add news').then(function(){$('t').value='';$('x').value=''})}
-function del(i){if(!confirm('حذف هذا الخبر؟'))return;list.splice(i,1);save('delete news')}
-if(localStorage.getItem('gt'))load();
+// ================= إعدادات =================
+const CONFIG = {
+  storageKey: 'iraq-watani-articles',
+  categories: ['تطبيقات', 'حكومية', 'إرشادية'],
+  imgbbKey: '5f3c6b8c7e8b4a1d9c2f3e4a5b6c7d8e',
+  maxImageSize: 5 * 1024 * 1024
+};
+// ============================================
+
+let articles = [], uploadedImageUrl = null;
+
+const msgEl = document.getElementById('msg');
+const formEl = document.getElementById('articleForm');
+const titleEl = document.getElementById('title');
+const catEl = document.getElementById('category');
+const contentEl = document.getElementById('content');
+const imgUrlEl = document.getElementById('imageUrl');
+const previewEl = document.getElementById('preview');
+const previewContent = document.getElementById('previewContent');
+const toolbar = document.getElementById('toolbar');
+const listEl = document.getElementById('articlesList');
+const emptyEl = document.getElementById('listEmpty');
+const fields = {title: document.getElementById('f-title'), category: document.getElementById('f-category'), content: document.getElementById('f-content')};
+
+// ================= localStorage =================
+function loadArticles(){
+  try{articles = JSON.parse(localStorage.getItem(CONFIG.storageKey)) || []}catch(e){articles=[]}
+  renderList();
+}
+function saveArticles(){
+  localStorage.setItem(CONFIG.storageKey, JSON.stringify(articles));
+  renderList();
+}
+function renderList(){
+  if(!articles.length){listEl.innerHTML='';emptyEl.style.display='block';return}
+  emptyEl.style.display='none';
+  listEl.innerHTML = articles.map((a,i)=>`<li class="article-item"><div class="article-info"><div class="article-title">${escapeHtml(a.title)}</div><div class="article-meta">${a.category} • ${a.date||''}${a.image?' • 🖼️':''}</div></div><div class="article-actions"><button class="btn btn-secondary btn-sm" onclick="editArticle(${i})">تعديل</button><button class="btn btn-sm" style="background:var(--r)" onclick="deleteArticle(${i})">حذف</button></div></li>`).join('');
+}
+function escapeHtml(s){return String(s).replace(/[&<>\"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;',"'":'&#39;'}[c]));}
+
+// ================= Messages =================
+function setMsg(html,type='info'){msgEl.innerHTML=html;msgEl.className='msg msg-'+type;}
+function showFieldError(id,show){fields[id]?.classList.toggle('has-error',show);}
+function clearErrors(){Object.values(fields).forEach(f=>f.classList.remove('has-error'));}
+function validateForm(){
+  clearErrors(); let ok=true;
+  if(!titleEl.value.trim()){showFieldError('title',true);ok=false}
+  if(!catEl.value){showFieldError('category',true);ok=false}
+  if(!contentEl.value.trim()){showFieldError('content',true);ok=false}
+  return ok;
+}
+
+// ================= Markdown Toolbar =================
+const tagMap = {h2:{prepend:'\n## ',append:'\n'},h3:{prepend:'\n### ',append:'\n'},bold:{wrap:'**'},italic:{wrap:'*'},ul:{prepend:'\n- '},ol:{prepend:'\n1. '},quote:{prepend:'\n> '},code:{wrap:'`'},hr:{prepend:'\n---\n'}};
+toolbar.querySelectorAll('button').forEach(b=>b.onclick=()=>insertTag(b.dataset.tag));
+function insertTag(tag){
+  const s=contentEl.selectionStart,e=contentEl.selectionEnd,t=contentEl.value;
+  const before=t.slice(0,s),sel=t.slice(s,e),after=t.slice(e);
+  let prepend='',append='',wrap='';
+  if(tag==='link'){const u=prompt('الرابط:');if(!u)return;prepend='[';append=']('+u+')';}
+  else if(tag==='img'){const u=prompt('رابط الصورة:');if(!u)return;prepend='![';append=']('+u+')';}
+  else if(tagMap[tag]){({prepend,append,wrap}=tagMap[tag]);}
+  else return;
+  let nv,ns,ne;
+  if(wrap){nv=before+wrap+sel+wrap+after;ns=s+wrap.length;ne=ns+sel.length;}
+  else{nv=before+prepend+sel+append+after;ns=s+prepend.length;ne=ns+sel.length;}
+  contentEl.value=nv;contentEl.setSelectionRange(ns,ne);contentEl.dispatchEvent(new Event('input'));contentEl.focus();
+}
+contentEl.addEventListener('input',()=>{previewEl.style.display='block';previewContent.textContent=contentEl.value;});
+
+// ================= Image Upload (imgbb) =================
+async function handleImageUpload(input){
+  const file=input.files[0];if(!file)return;
+  if(!file.type.startsWith('image/')){setMsg('❌ ملف صورة فقط','err');input.value='';return}
+  if(file.size>CONFIG.maxImageSize){setMsg('❌ الحجم كبير (5 ميغا كحد أقصى)','err');input.value='';return}
+  const prog=document.getElementById('uploadProgress'),bar=document.getElementById('uploadBar');
+  prog.style.display='block';bar.style.width='10%';
+  document.getElementById('fileName').textContent=file.name;
+  document.getElementById('fileInfo').style.display='flex';
+  document.getElementById('uploadArea').classList.add('has-file');
+  document.getElementById('imgPreview').style.display='none';
+  try{
+    const fd=new FormData();fd.append('image',file);
+    const res=await fetch(`https://api.imgbb.com/1/upload?key=${CONFIG.imgbbKey}`,{method:'POST',body:fd});
+    bar.style.width='60%';
+    const data=await res.json();
+    if(!data.success)throw new Error(data.error?.message||'فشل');
+    uploadedImageUrl=data.data.url;
+    bar.style.width='100%';
+    document.getElementById('imgPreview').src=uploadedImageUrl;
+    document.getElementById('imgPreview').style.display='block';
+    imgUrlEl.value=uploadedImageUrl;
+    setMsg('✅ تم رفع الصورة','ok');
+  }catch(e){setMsg('❌ فشل الرفع: '+e.message+' — استخدم رابط مباشر','err');}
+  finally{setTimeout(()=>prog.style.display='none',1000);}
+}
+function clearImage(){uploadedImageUrl=null;document.getElementById('imageInput').value='';document.getElementById('fileInfo').style.display='none';document.getElementById('uploadArea').classList.remove('has-file');document.getElementById('imgPreview').style.display='none';document.getElementById('imgPreview').src='';imgUrlEl.value='';setMsg('🗑️ تمت إزالة الصورة','ok');}
+
+// ================= Save Article =================
+formEl.onsubmit=e=>{e.preventDefault();if(!validateForm()){setMsg('❌ أكمل الحقول المطلوبة','err');return}
+  const img=imgUrlEl.value.trim()||uploadedImageUrl;
+  let body=contentEl.value.trim();if(img)body='![صورة]('+img+')\n\n'+body;
+  const article={title:titleEl.value.trim(),category:catEl.value,image:img||null,content:body,date:new Date().toLocaleDateString('ar-EG',{year:'numeric',month:'long',day:'numeric'})};
+  articles.unshift(article);saveArticles();setMsg('✅ تم الحفظ محلياً — اضغط <b>تصدير JSON</b> لنشر الملف','ok');resetForm();};
+
+function resetForm(){formEl.reset();clearImage();previewEl.style.display='none';previewContent.textContent='';clearErrors();}
+clearBtn.onclick=()=>{if(contentEl.value.trim()||titleEl.value.trim()||uploadedImageUrl){if(!confirm('مسح النموذج؟'))return}resetForm();setMsg('🗑️ تم المسح','ok');};
+
+// ================= Edit/Delete =================
+function editArticle(i){const a=articles[i];titleEl.value=a.title;catEl.value=a.category;contentEl.value=a.content;clearImage();if(a.image){imgUrlEl.value=a.image;document.getElementById('imgPreview').src=a.image;document.getElementById('imgPreview').style.display='block';uploadedImageUrl=a.image;}articles.splice(i,1);saveArticles();setMsg('✏️ جاري تعديل: '+a.title,'info');window.scrollTo({top:0,behavior:'smooth'});titleEl.focus();}
+function deleteArticle(i){if(!confirm('حذف هذا المقال؟'))return;articles.splice(i,1);saveArticles();setMsg('🗑️ تم الحذف','ok');}
+
+// ================= Export/Import =================
+document.getElementById('btnExport').onclick=()=>{
+  const blob=new Blob([JSON.stringify({articles,exported:new Date().toISOString()},null,2)],{type:'application/json'});
+  const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='articles.json';a.click();URL.revokeObjectURL(url);
+  setMsg('✅ تم تحميل <code>articles.json</code> — ارفعه لمستودعك لاستبدال الملف القديم','ok');
+};
+function importFile(input){const f=input.files[0];if(!f)return;const r=new FileReader();r.onload=e=>{try{const d=JSON.parse(e.target.result);articles=d.articles||d;saveArticles();setMsg('✅ تم استيراد '+articles.length+' مقال','ok');}catch(err){setMsg('❌ ملف غير صالح','err');}input.value='';};r.readAsText(f);}
+
+// ================= Drag & Drop =================
+const area=document.getElementById('uploadArea'),inp=document.getElementById('imageInput');
+['dragenter','dragover'].forEach(ev=>area.addEventListener(ev,e=>{e.preventDefault();area.classList.add('dragover');}));
+['dragleave','drop'].forEach(ev=>area.addEventListener(ev,e=>{e.preventDefault();area.classList.remove('dragover');}));
+area.addEventListener('drop',e=>{const f=e.dataTransfer.files[0];if(f){inp.files=e.dataTransfer.files;handleImageUpload(inp);}});
+
+// ================= Init =================
+loadArticles();
 </script></body></html>
