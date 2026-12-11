@@ -2,10 +2,9 @@
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>لوحة تحكم - منصة عراق وطني</title>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
 <style>
 :root{--g:#15803d;--gd:#14532d;--gl:#e6f6ec;--bg:#f2faf5;--ln:#d7eadf;--r:#dc2626;--rd:#991b1b}
-*{box-sizing:border-box}body{margin:0;font-family:Cairo,sans-serif;background:var(--bg);color:#1a2e22;line-height:1.6;min-height:100vh}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',Tahoma,Arial,sans-serif;background:var(--bg);color:#1a2e22;line-height:1.6;min-height:100vh}
 a{color:var(--g);text-decoration:none}.c{max-width:1100px;margin:auto;padding:16px}
 header{background:#fff;border-bottom:3px solid var(--g);position:sticky;top:0;z-index:9;padding:12px 0}
 .nav{display:flex;justify-content:space-between;align-items:center;max-width:1100px;margin:auto;padding:0 12px}
@@ -18,7 +17,7 @@ main{padding:24px 0}
 .panel h2{margin:0 0 16px;padding-bottom:10px;border-bottom:1px solid var(--ln);color:var(--gd);font-size:1.1rem}
 .field{margin-bottom:14px}
 label{display:block;margin-bottom:6px;font-weight:700;font-size:.9rem;color:#1a2e22}
-input[type=text],input[type=file],textarea,select{width:100%;padding:10px 12px;border:1.5px solid var(--ln);border-radius:10px;font:inherit;font-family:Cairo,sans-serif;background:#fff;transition:border-color .2s}
+input[type=text],input[type=file],textarea,select{width:100%;padding:10px 12px;border:1.5px solid var(--ln);border-radius:10px;font:inherit;background:#fff;transition:border-color .2s}
 input:focus,textarea:focus,select:focus{border-color:var(--g);outline:0}
 textarea{min-height:140px;resize:vertical}
 .btn{background:var(--g);color:#fff;border:0;border-radius:10px;padding:12px 16px;font:inherit;font-weight:700;cursor:pointer;transition:background .2s;width:100%}
@@ -71,7 +70,7 @@ textarea{min-height:140px;resize:vertical}
 
 <div class="tool-bar">
 <button class="btn" id="btnExport">📥 تصدير JSON</button>
-<button class="btn btn-secondary" id="btnImportWrap"><input type="file" id="btnImport" accept=".json" style="display:none" onchange="importFile(this)">📤 استيراد JSON</button>
+<label class="btn btn-secondary" style="cursor:pointer"><input type="file" id="btnImport" accept=".json" style="display:none" onchange="importFile(this)">📤 استيراد JSON</label>
 <button class="btn btn-secondary" id="btnClearAll">🗑️ مسح الكل</button>
 </div>
 
@@ -167,7 +166,7 @@ function setMsg(text,type='info'){msgEl.textContent=text;msgEl.className='msg ms
 
 // ---- تصدير/استيراد ----
 $('#btnExport').onclick=()=>{const blob=new Blob([JSON.stringify({articles,exported:new Date().toISOString()},null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='articles.json';a.click();URL.revokeObjectURL(url);setMsg('✅ تم تحميل articles.json — ارفعه لمستودع GitHub', 'ok');};
-$('#btnImportWrap').onclick=()=>$('#btnImport').click();
+
 function importFile(input){const f=input.files[0];if(!f)return;const r=new FileReader();r.onload=e=>{try{const d=JSON.parse(e.target.result);articles=d.articles||d;saveArticles();setMsg('✅ تم استيراد '+articles.length+' مقال', 'ok');}catch(err){setMsg('❌ ملف غير صالح: '+err.message, 'err');}input.value='';};r.readAsText(f);}
 $('#btnClearAll').onclick=()=>{if(confirm('حذف جميع المقالات محليًا؟')){articles=[];saveArticles();setMsg('🗑️ تم المسح', 'ok');}};
 
