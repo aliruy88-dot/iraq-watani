@@ -30,7 +30,9 @@ header{display:none;background:#fff;border-bottom:3px solid var(--g);position:st
 .note{background:var(--gl);border-right:5px solid var(--g);padding:10px 14px;border-radius:10px;margin:12px 0}
 input,textarea{width:100%;padding:11px;border:1.5px solid var(--ln);border-radius:12px;font:inherit;margin:6px 0 10px}
 input:focus,textarea:focus{border-color:var(--g);outline:0}
-.btn{background:var(--g);color:#fff;border:0;border-radius:12px;padding:12px;width:100%;font:inherit;font-weight:700;cursor:pointer}
+.btn{background:var(--g);color:#fff;border:0;border-radius:12px;padding:12px;width:100%;font:inherit;font-weight:700;cursor:pointer;display:block;text-align:center}
+.btn:hover{background:var(--gd)}
+a.btn{color:#fff}
 footer{background:var(--gd);color:#d9f2e2;margin-top:28px;padding:22px 12px;text-align:center}
 footer h3{margin:0 0 12px;color:#fff;font-size:1.05rem}
 .ct{max-width:420px;margin:auto}
@@ -49,10 +51,17 @@ footer h3{margin:0 0 12px;color:#fff;font-size:1.05rem}
 <input class="s" id="q" placeholder="ابحث عن مقال..." oninput="f()"></div>
 <div class="c"><div class="chips"><div class="chip" onclick="k('')">الكل</div><div class="chip" onclick="k('تطبيقات')">مشاكل تطبيقات</div><div class="chip" onclick="k('حكومية')">معاملات حكومية</div><div class="chip" onclick="k('إرشادية')">أدلة إرشادية</div></div>
 <div class="grid" id="g">
+<a class="card" href="#nfc"><div class="th">📡</div><div class="cb"><span class="tag">مشاكل تطبيقات</span><h3>تطبيق كاشف NFC</h3><p>اعرف هل جهازك يدعم NFC وكيف تفعّله.</p></div></a>
 <a class="card" href="#art"><div class="th">🛂</div><div class="cb"><span class="tag">معاملات حكومية</span><h3>تجديد جواز السفر خطوة بخطوة</h3><p>المستندات والرسوم والخطوات.</p></div></a>
 <a class="card" href="#art"><div class="th">📱</div><div class="cb"><span class="tag">مشاكل تطبيقات</span><h3>حل مشكلة رمز التحقق</h3><p>خطوات بسيطة للحل.</p></div></a>
 <a class="card" href="#art"><div class="th">🪪</div><div class="cb"><span class="tag">معاملات حكومية</span><h3>تجديد الهوية إلكترونيًا</h3><p>بدون زيارة المكتب.</p></div></a>
 <a class="card" href="#art"><div class="th">💡</div><div class="cb"><span class="tag">أدلة إرشادية</span><h3>كيف تقدّم على المبادرات الحكومية</h3><p>الشروط وخطوات التقديم.</p></div></a>
+</div></div></section>
+
+<section class="pg" id="nfc"><div class="c"><div class="box"><span class="tag">مشاكل تطبيقات</span><h1>تطبيق كاشف NFC</h1>
+<p>تطبيق كاشف ميزة NFC يتحقق لك إن كان جهازك يدعم هذه الميزة أم لا. وإذا كان جهازك يدعمها ولا تعرف من أين تُفعَّل، فالتطبيق يسهّل عليك الأمر.</p>
+<a class="btn" href="https://files.catbox.moe/68s2x9.apk" target="_blank" rel="noopener">⬇️ تحميل تطبيق كاشف NFC</a>
+<div class="note"><b>ℹ ملاحظة:</b> بعد التحميل افتح الملف لتثبيته. وقد يطلب جهازك السماح بالتثبيت من هذا المصدر.</div>
 </div></div></section>
 
 <section class="pg" id="art"><div class="c"><div class="box"><span class="tag">معاملات حكومية</span><h1>تجديد جواز السفر خطوة بخطوة</h1>
