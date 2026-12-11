@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#15803d">
+<title>دليلك بلس</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--g:#15803d;--gd:#14532d;--gl:#e6f6ec;--bg:#f2faf5;--ln:#d7eadf}
+*{box-sizing:border-box}body{margin:0;font-family:Cairo,sans-serif;background:var(--bg);color:#1a2e22;line-height:1.8;padding-bottom:64px;overflow-x:hidden}
+a{color:var(--g);text-decoration:none}.c{max-width:1000px;margin:auto;padding:0 12px}
+header{background:#fff;border-bottom:3px solid var(--g);position:sticky;top:0;z-index:9}
+.nav{display:flex;justify-content:space-between;align-items:center;height:54px}
+.logo{font-weight:700;font-size:1.2rem;color:var(--gd)}
+.menu{display:none}.menu a{padding:6px 12px;color:#1a2e22;font-weight:700;border-radius:10px}.menu a:hover{background:var(--gl);color:var(--g)}
+.hero{background:linear-gradient(135deg,var(--gd),var(--g) 70%,#22a355);color:#fff;text-align:center;padding:28px 12px;border-radius:0 0 22px 22px}
+.hero h1{margin:0 0 8px;font-size:1.6rem;display:flex;align-items:center;justify-content:center;gap:12px;color:#fff!important;text-shadow:0 2px 6px #0004}
+.flag{width:42px;height:28px;border-radius:4px;flex-shrink:0;position:relative;box-shadow:0 2px 8px #0005;background:linear-gradient(#ce1126 33.3%,#fff 33.3% 66.6%,#000 66.6%)}
+.flag i{position:absolute;top:50%;right:50%;transform:translate(50%,-50%);color:#007a3d;font-style:normal;font-size:7px;font-weight:700;line-height:1;white-space:nowrap;text-shadow:none}
+.s{display:block;width:100%;max-width:480px;margin:12px auto 0;padding:12px;border:0;border-radius:12px;font:inherit}
+.chips{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0}
+.chip{background:#fff;border-radius:12px;padding:8px;text-align:center;font-weight:700;border:1.5px solid var(--ln);color:var(--gd);cursor:pointer}
+.chip:hover{background:var(--g);color:#fff}
+.grid{display:grid;gap:12px;margin:12px 0}
+.card{background:#fff;border-radius:14px;display:flex;overflow:hidden;box-shadow:0 3px 12px #14532d18;color:inherit;border:1px solid var(--ln)}
+.th{width:80px;min-height:92px;background:linear-gradient(135deg,#dcfce7,#bbf7d0);display:flex;align-items:center;justify-content:center;font-size:2rem;flex-shrink:0}
+.cb{padding:10px 12px}.tag{background:var(--gl);color:var(--g);font-size:.72rem;font-weight:700;padding:2px 10px;border-radius:20px}
+.cb h3{margin:4px 0;font-size:.95rem;color:#1a2e22}.cb p{margin:0;font-size:.8rem;color:#5f7568}
+.box{background:#fff;border-radius:14px;padding:16px;margin:14px 0;border:1px solid var(--ln)}
+.box h1,.box h2,#faq h1{color:var(--gd)}
+.warn{background:#fff3dc;border-right:5px solid #f59e0b;padding:10px 14px;border-radius:10px;margin:12px 0}
+.note{background:var(--gl);border-right:5px solid var(--g);padding:10px 14px;border-radius:10px;margin:12px 0}
+input,textarea{width:100%;padding:11px;border:1.5px solid var(--ln);border-radius:12px;font:inherit;margin:6px 0 10px}
+input:focus,textarea:focus{border-color:var(--g);outline:0}
+.btn{background:var(--g);color:#fff;border:0;border-radius:12px;padding:12px;width:100%;font:inherit;font-weight:700;cursor:pointer}
+footer{background:var(--gd);color:#d9f2e2;margin-top:28px;padding:22px 12px;text-align:center}
+footer h3{margin:0 0 12px;color:#fff;font-size:1.05rem}
+.ct{max-width:420px;margin:auto}
+.ct a{display:flex;align-items:center;justify-content:center;gap:8px;background:#229ed9;color:#fff;font-weight:700;padding:11px 14px;border-radius:12px}
+.cp{border-top:1px solid #ffffff30;margin-top:16px;padding-top:10px;font-size:.78rem;opacity:.85}
+.tab{position:fixed;bottom:0;right:0;left:0;background:#fff;border-top:2px solid var(--g);display:flex;justify-content:space-around;padding:6px 0;z-index:9}
+.tab a{text-align:center;font-size:.72rem;font-weight:700;flex:1;color:var(--gd)}
+#wf{position:fixed;right:14px;bottom:76px;width:56px;height:56px;border-radius:50%;background:#25d366;color:#fff;font-size:1.7rem;display:flex;align-items:center;justify-content:center;z-index:20;box-shadow:0 4px 14px #0005}
+.pg{display:none}.pg.on{display:block}
+@media(min-width:800px){.menu{display:flex}.tab{display:none}body{padding:0}.grid{grid-template-columns:1fr 1fr}.card{flex-direction:column}.th{width:auto;height:100px}#wf{bottom:20px}.hero h1{font-size:2.2rem}.flag{width:56px;height:38px}.flag i{font-size:9px}}
+</style></head><body>
+<header><div class="c nav"><a class="logo" href="#home">دليلك بلس</a>
+<nav class="menu"><a href="#home">الرئيسية</a><a href="#home" onclick="k('تطبيقات')">مشاكل تطبيقات</a><a href="#home" onclick="k('حكومية')">معاملات حكومية</a><a href="#home" onclick="k('إرشادية')">أدلة إرشادية</a><a href="#about">من نحن</a><a href="#faq">الأسئلة</a><a href="#contact">تواصل معنا</a></nav></div></header>
+
+<section class="pg" id="home"><div class="hero"><h1><span class="flag"><i>الله أكبر</i></span>منصة عراق وطني</h1>
+<input class="s" id="q" placeholder="ابحث عن مقال..." oninput="f()"></div>
+<div class="c"><div class="chips"><div class="chip" onclick="k('')">الكل</div><div class="chip" onclick="k('تطبيقات')">مشاكل تطبيقات</div><div class="chip" onclick="k('حكومية')">معاملات حكومية</div><div class="chip" onclick="k('إرشادية')">أدلة إرشادية</div></div>
+<div class="grid" id="g">
+<a class="card" href="#art"><div class="th">🛂</div><div class="cb"><span class="tag">معاملات حكومية</span><h3>تجديد جواز السفر خطوة بخطوة</h3><p>المستندات والرسوم والخطوات.</p></div></a>
+<a class="card" href="#art"><div class="th">📱</div><div class="cb"><span class="tag">مشاكل تطبيقات</span><h3>حل مشكلة رمز التحقق</h3><p>خطوات بسيطة للحل.</p></div></a>
+<a class="card" href="#art"><div class="th">🪪</div><div class="cb"><span class="tag">معاملات حكومية</span><h3>تجديد الهوية إلكترونيًا</h3><p>بدون زيارة المكتب.</p></div></a>
+<a class="card" href="#art"><div class="th">💡</div><div class="cb"><span class="tag">أدلة إرشادية</span><h3>كيف تقدّم على المبادرات الحكومية</h3><p>الشروط وخطوات التقديم.</p></div></a>
+</div></div></section>
+
+<section class="pg" id="art"><div class="c"><div class="box"><span class="tag">معاملات حكومية</span><h1>تجديد جواز السفر خطوة بخطوة</h1>
+<small>١١ ديسمبر ٢٠٢٦ · ⏱ ٥ دقائق قراءة</small>
+<div class="warn"><b>⚠ تنبيه:</b> تأكد من صلاحية الجواز المطلوبة للسفر (نص تجريبي).</div>
+<h2>الخطوات</h2><ol><li>سجّل الدخول للمنصة الرسمية.</li><li>اختر «تجديد جواز السفر».</li><li>راجع بياناتك.</li><li>سدّد الرسوم.</li><li>انتظر الإشعار.</li></ol>
+<div class="note"><b>ℹ ملاحظة مهمة:</b> الرسوم نص تجريبي.</div>
+<h3>التعليقات</h3><input placeholder="الاسم"><textarea rows="3" placeholder="تعليقك"></textarea><button class="btn">إرسال التعليق</button></div></div></section>
+
+<section class="pg" id="about"><div class="c"><div class="box">
+<h1>من نحن</h1>
+<p><b>منصة عراق وطني</b> منصة إلكترونية مستقلة تهدف إلى تبسيط الإجراءات الحكومية والخدمية للمواطن العراقي، ومساعدة الناس على التقديم على المبادرات المتاحة، وتقديم حلول واضحة لمشاكل التطبيقات والمنصات الإلكترونية التي يواجهها المستخدمون في حياتهم اليومية.</p>
+<h2>لماذا أنشأنا المنصة؟</h2>
+<p>كثير من المواطنين يواجهون صعوبة في فهم خطوات التقديم على الخدمات الحكومية، مثل جواز السفر والهوية الوطنية، أو في معرفة المبادرات المتاحة وكيفية التقديم عليها، أو في التعامل مع التطبيقات الإلكترونية ورموز التحقق وتسجيل الحسابات. أنشأنا هذه المنصة لتكون مرجعًا بسيطًا يشرح كل خطوة بلغة سهلة ومباشرة، دون مصطلحات تقنية معقدة.</p>
+<h2>ماذا نقدّم؟</h2>
+<ul>
+<li>شروحات مرتبة بخطوات واضحة للمعاملات الحكومية والخدمية.</li>
+<li>مساعدة الأشخاص على التقديم على المبادرات، من معرفة الشروط وتجهيز المستندات إلى إتمام خطوات التقديم.</li>
+<li>حلول عملية لمشاكل التطبيقات الشائعة.</li>
+<li>أدلة إرشادية للمبتدئين تساعدهم على استخدام الخدمات الإلكترونية بثقة.</li>
+<li>تنبيهات حول الأخطاء الشائعة والاحتيال الإلكتروني لحماية بيانات المستخدمين.</li>
+<li>إمكانية التواصل المباشر معنا عبر واتساب للإجابة عن استفساراتكم.</li>
+</ul>
+<h2>رسالتنا</h2>
+<p>أن نوفر معلومة واضحة وموثوقة تختصر على المواطن الوقت والجهد، وتجعل الوصول إلى الخدمات والمبادرات أسهل وأكثر وضوحًا للجميع.</p>
+<h2>قيمنا</h2>
+<ul>
+<li><b>الوضوح:</b> نشرح الخطوات كما هي بأبسط أسلوب.</li>
+<li><b>الأمانة:</b> نحدّث المعلومات ونصحّحها عند ظهور أي تغيير.</li>
+<li><b>الخصوصية:</b> لا نطلب منك كلمات المرور أو رموز التحقق أبدًا.</li>
+<li><b>الخدمة:</b> نرد على أسئلتكم ونأخذ اقتراحاتكم بعين الاعتبار.</li>
+</ul>
+<div class="warn"><b>⚠ تنبيه مهم:</b> منصة عراق وطني ليست جهة حكومية رسمية، ولا تمثل أي وزارة أو دائرة أو جهة مانحة للمبادرات. المحتوى إرشادي لمساعدتك على الفهم، ويجب الرجوع إلى الجهات الرسمية للتأكد من الشروط والرسوم والمواعيد الحالية.</div>
+<div class="note"><b>ℹ للتواصل:</b> اضغط أيقونة واتساب الخضراء أسفل الشاشة، أو تابع قناتنا على تيليجرام.</div>
+</div></div></section>
+
+<section class="pg" id="faq"><div class="c"><h1>الأسئلة الشائعة</h1>
+<div class="box"><b>كيف أبحث عن مقال؟</b><p>من شريط البحث بالرئيسية.</p></div>
+<div class="box"><b>هل تساعدون في التقديم على المبادرات؟</b><p>نعم، نشرح الشروط والخطوات ونساعدك عبر واتساب.</p></div>
+<div class="box"><b>هل المعلومات رسمية؟</b><p>إرشادية، ارجع للجهة الرسمية.</p></div>
+<div class="box"><b>كيف أتواصل معكم؟</b><p>عبر أيقونة واتساب أسفل الشاشة، أو قناتنا على تيليجرام.</p></div></div></section>
+
+<section class="pg" id="contact"><div class="c"><div class="box"><h1>اسألنا</h1>
+<input id="n" placeholder="الاسم"><textarea id="m" rows="4" placeholder="اكتب استفسارك"></textarea>
+<button class="btn" onclick="window.open('https://wa.me/9647764449581?text='+encodeURIComponent('الاسم: '+n.value+'
+'+m.value))">إرسال الاستفسار</button></div></div></section>
+
+<footer>
+<h3>تابعنا على تيليجرام</h3>
+<div class="ct"><a href="https://t.me/YI_WQ1" target="_blank" rel="noopener">✈️ قناة تيليجرام</a></div>
+<div class="cp">© 2026 منصة عراق وطني — المحتوى إرشادي وليس جهة حكومية رسمية</div>
+</footer>
+
+<a id="wf" href="https://wa.me/9647764449581?text=السلام عليكم، عندي استفسار" target="_blank" aria-label="واتساب">💬</a>
+<nav class="tab"><a href="#home">🏠<br>الرئيسية</a><a href="#faq">❓<br>الأسئلة</a><a href="#contact">✉️<br>اسألنا</a><a href="#about">ℹ️<br>من نحن</a></nav>
+<script>
+function r(){var h=(location.hash||'#home').slice(1);if(!document.getElementById(h))h='home';
+document.querySelectorAll('.pg').forEach(function(e){e.classList.toggle('on',e.id==h)});scrollTo(0,0)}
+function f(){var v=document.getElementById('q').value;document.querySelectorAll('#g .card').forEach(function(c){c.style.display=c.textContent.indexOf(v)>-1?'':'none'})}
+function k(t){document.querySelectorAll('#g .card').forEach(function(c){c.style.display=c.textContent.indexOf(t)>-1?'':'none'})}
+addEventListener('hashchange',r);r();
+</script></body></html>
