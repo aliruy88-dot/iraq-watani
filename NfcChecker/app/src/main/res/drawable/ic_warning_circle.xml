@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Light orange circle background -->
+    <item>
+        <shape android:shape="oval">
+            <solid android:color="@color/warning_light" />
+            <stroke android:width="1.5dp" android:color="@color/warning" />
+        </shape>
+    </item>
+    <!-- Orange exclamation mark centered -->
+    <item android:gravity="center" android:width="18dp" android:height="18dp">
+        <vector xmlns:android="http://schemas.android.com/apk/res/android"
+            android:width="18dp"
+            android:height="18dp"
+            android:viewportWidth="24"
+            android:viewportHeight="24">
+            <path
+                android:fillColor="@color/warning"
+                android:pathData="M12,2C6.48,2 2,6.48 2,12C2,17.52 6.48,22 12,22C17.52,22 22,17.52 22,12C22,6.48 17.52,2 12,2ZM13,17H11V15H13V17ZM13,13H11V7H13V13Z" />
+        </vector>
+    </item>
+</layer-list>

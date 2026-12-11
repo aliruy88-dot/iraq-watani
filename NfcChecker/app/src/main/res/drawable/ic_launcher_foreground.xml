@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Background circle (white) -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M54,0C24.23,0 0,24.23 0,54C0,83.77 24.23,108 54,108C83.77,108 108,83.77 108,54C108,24.23 83.77,0 54,0Z" />
+
+    <!-- Phone with signal waves (green) -->
+    <group android:translateX="30" android:translateY="18">
+        <!-- Phone body -->
+        <path
+            android:fillColor="@color/primary"
+            android:pathData="M0,0H48C51.31,0 54,2.69 54,6V56C54,59.31 51.31,62 48,62H0C-3.31,62 -6,59.31 -6,56V6C-6,2.69 -3.31,0 0,0ZM2,6V56H46V6H2Z" />
+
+        <!-- Screen indicator -->
+        <path
+            android:fillColor="#FFFFFF"
+            android:pathData="M6,14H42V48H6V14Z" />
+
+        <!-- Signal waves -->
+        <path
+            android:fillColor="#FFFFFF"
+            android:pathData="M14,32C13.45,32 13,32.45 13,33V38C13,38.55 13.45,39 14,39C14.55,39 15,38.55 15,38V33C15,32.45 14.55,32 14,32Z" />
+        <path
+            android:fillColor="#FFFFFF"
+            android:pathData="M20,28C19.45,28 19,28.45 19,29V38C19,38.55 19.45,39 20,39C20.55,39 21,38.55 21,38V29C21,28.45 20.55,28 20,28Z" />
+        <path
+            android:fillColor="#FFFFFF"
+            android:pathData="M26,24C25.45,24 25,24.45 25,25V38C25,38.55 25.45,39 26,39C26.55,39 27,38.55 27,38V25C27,24.45 26.55,24 26,24Z" />
+        <path
+            android:fillColor="#FFFFFF"
+            android:pathData="M32,20C31.45,20 31,20.45 31,21V38C31,38.55 31.45,39 32,39C32.55,39 33,38.55 33,38V21C33,20.45 32.55,20 32,20Z" />
+    </group>
+
+    <!-- Green checkmark circle (bottom right) -->
+    <group android:translateX="60" android:translateY="60">
+        <path
+            android:fillColor="#4CAF50"
+            android:pathData="M0,0C-8.28,0 -15,-6.72 -15,-15C-15,-23.28 -8.28,-30 0,-30C8.28,-30 15,-23.28 15,-15C15,-6.72 8.28,0 0,0ZM0,-28C-7.18,-28 -13,-22.18 -13,-15C-13,-7.82 -7.18,-2 0,-2C7.18,-2 13,-7.82 13,-15C13,-22.18 7.18,-28 0,-28Z" />
+
+        <!-- Checkmark -->
+        <path
+            android:fillColor="#FFFFFF"
+            android:pathData="M-6,-2L-2,2L7,-7" />
+    </group>
+
+    <!-- NFC Text (top center) -->
+    <group android:translateX="18" android:translateY="10" android:scaleX="0.7" android:scaleY="0.7">
+        <path
+            android:fillColor="@color/primary"
+            android:pathData="M0,0H14V24H0V0ZM2,2V22H12V2H2ZM18,0H32C34.21,0 36,1.79 36,4V20C36,22.21 34.21,24 32,24H18V0ZM20,4V20H30V4H20Z" />
+        <path
+            android:fillColor="@color/primary"
+            android:pathData="M38,0H52V24H38V0ZM38,4V20H44V12H40V8H44V4H38ZM48,4V20H50V4H48Z" />
+        <path
+            android:fillColor="@color/primary"
+            android:pathData="M58,0H72V24H58V0ZM58,4V20H64V4H58ZM66,4V20H70V4H66Z" />
+    </group>
+</vector>

@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Iraqi Government Colors -->
+    <color name="primary">#006B3F</color>
+    <color name="primary_variant">#004D2B</color>
+    <color name="primary_light">#008A52</color>
+
+    <color name="secondary">#8B6B00</color>
+    <color name="secondary_variant">#6B5200</color>
+    <color name="secondary_light">#A88200</color>
+
+    <!-- Gradient Colors -->
+    <color name="gradient_start">#006B3F</color>
+    <color name="gradient_mid">#008A52</color>
+    <color name="gradient_end">#00A85A</color>
+    <color name="gradient_gold_start">#8B6B00</color>
+    <color name="gradient_gold_end">#C9A83E</color>
+
+    <!-- Standard Colors -->
+    <color name="white">#FFFFFF</color>
+    <color name="black">#000000</color>
+    <color name="gray_light">#F5F5F5</color>
+    <color name="gray_medium">#E0E0E0</color>
+    <color name="gray_dark">#757575</color>
+    <color name="text_primary">#1A1A1A</color>
+    <color name="text_secondary">#4A4A4A</color>
+    <color name="text_on_primary">#FFFFFF</color>
+
+    <!-- Status Colors -->
+    <color name="success">#2E7D32</color>
+    <color name="success_light">#E8F5E9</color>
+    <color name="error">#C62828</color>
+    <color name="error_light">#FDEDEC</color>
+    <color name="warning">#F57F17</color>
+    <color name="warning_light">#FFF8E1</color>
+    <color name="info">#1565C0</color>
+    <color name="info_light">#E3F2FD</color>
+
+    <!-- Card Backgrounds -->
+    <color name="card_background">#FFFFFF</color>
+    <color name="card_border">#E0E0E0</color>
+    <color name="background_main">#F8FAF8</color>
+
+    <!-- Material3 semantic colors -->
+    <color name="primaryContainer">#A7F3D0</color>
+    <color name="onPrimaryContainer">#002114</color>
+    <color name="secondaryContainer">#FFDFAF</color>
+    <color name="onSecondaryContainer">#2B1D00</color>
+    <color name="tertiaryContainer">#FFDCC6</color>
+    <color name="onTertiaryContainer">#2D1B0D</color>
+    <color name="errorContainer">#FCD8DF</color>
+    <color name="onErrorContainer">#410002</color>
+    <color name="background">#FEFBFF</color>
+    <color name="onBackground">#1C1B1F</color>
+    <color name="surface">#FEFBFF</color>
+    <color name="onSurface">#1C1B1F</color>
+    <color name="surfaceVariant">#E7E0EC</color>
+    <color name="onSurfaceVariant">#49454F</color>
+    <color name="outline">#79747E</color>
+    <color name="outlineVariant">#CAC4D0</color>
+    <color name="shadow">#000000</color>
+    <color name="scrim">#000000</color>
+    <color name="inverseSurface">#313033</color>
+    <color name="inverseOnSurface">#F4EFF4</color>
+    <color name="inversePrimary">#81D9B1</color>
+
+    <!-- Channel / Brand -->
+    <color name="channel_blue">#1E88E5</color>
+    <color name="channel_blue_light">#64B5F6</color>
+
+    <!-- Launcher Icon Background -->
+    <color name="ic_launcher_background">#FFFFFF</color>
+
+    <!-- NFC Status Indicator Colors -->
+    <color name="status_not_supported">#E53935</color>
+    <color name="status_disabled">#FB8C00</color>
+    <color name="status_enabled">#43A047</color>
+    <color name="status_unknown">#E0E0E0</color>
+</resources>

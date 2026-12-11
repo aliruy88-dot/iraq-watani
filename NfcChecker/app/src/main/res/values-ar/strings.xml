@@ -1,0 +1,69 @@
+<resources>
+    <string name="app_name">كاشف NFC</string>
+
+    <!-- Status -->
+    <string name="nfc_status">حالة NFC</string>
+    <string name="press_check_button">اضغط زر «فحص الآن» بالأسفل</string>
+    <string name="check_now">فحص الآن</string>
+    <string name="checking">جاري الفحص…</string>
+    <string name="checking_nfc">جاري فحص دعم NFC…</string>
+
+    <!-- Results -->
+    <string name="nfc_supported">✅ الجهاز يدعم NFC</string>
+    <string name="nfc_not_supported">❌ الجهاز لا يدعم NFC</string>
+    <string name="nfc_enabled">✅ NFC مفعل ويعمل بشكل طبيعي</string>
+    <string name="nfc_disabled">⚠️ NFC معطل — يرجى تفعيله من الإعدادات</string>
+    <string name="nfc_hardware_missing">هذا الجهاز لا يحتوي على شريحة NFC</string>
+
+    <!-- Device Info -->
+    <string name="device_info">معلومات الجهاز</string>
+    <string name="device_model">الموديل: %s</string>
+    <string name="device_manufacturer">الشركة: %s</string>
+    <string name="android_version" formatted="false">إصدار أندرويد: %s (API %d)</string>
+    <string name="api_level">مستوى API: %d</string>
+
+    <!-- About / Privacy -->
+    <string name="about_app">حول التطبيق</string>
+    <string name="about_description">تطبيق كاشف NFC - مخصص لمبادرة وطن\n\nيساعدك هذا التطبيق على التحقق من جاهزية جهازك لدعم تقنية NFC اللازمة لتفعيل خدمات مبادرة وطن الرقمية.\n\nتم تطوير هذا التطبيق بفخر لخدمة العراق والعراقيين.\n\nنسخة 1.0.0</string>
+    <string name="privacy_title">الخصوصية والأمان</string>
+    <string name="privacy_content">التطبيق مخصص للفحص والقراءة فقط، ولا يقوم بتعديل إعدادات النظام أو تغيير أي إعدادات في الجهاز، ولا يفعّل تقنية NFC تلقائياً.\n\nتنويه: نتيجة الفحص توضح الإمكانيات التقنية للجهاز، ولا تمثل موافقة رسمية أو ضماناً لقبول الجهاز في مبادرة وطن.</string>
+
+    <!-- Actions -->
+    <string name="copy_report">نسخ التقرير</string>
+    <string name="report_copied">تم نسخ التقرير إلى الحافظة</string>
+    <string name="report_copy_failed">فشل النسخ</string>
+    <string name="open_nfc_settings">فتح إعدادات NFC</string>
+    <string name="refresh_check">تحديث الفحص</string>
+    <string name="view_details">عرض التفاصيل</string>
+
+    <!-- Toasts -->
+    <string name="toast_refreshed">✅ تم تحديث الفحص بنجاح</string>
+    <string name="toast_refreshed_short">تم تحديث الفحص</string>
+    <string name="toast_nfc_settings_opened">تم فتح إعدادات NFC</string>
+    <string name="toast_no_nfc_settings">لا يمكن فتح إعدادات NFC على هذا الجهاز</string>
+
+    <!-- Accessibility -->
+    <string name="accessibility">إمكانية الوصول</string>
+
+    <!-- Telegram -->
+    <string name="telegram_channel">قناة التيليجرام</string>
+
+    <!-- Result Messages -->
+    <string name="result_title_supported">مدعوم</string>
+    <string name="result_title_not_supported">غير مدعوم</string>
+    <string name="result_msg_supported">جهازك يحتوي على شريحة NFC وجاهز للاستخدام في مبادرة وطن.</string>
+    <string name="result_msg_not_supported">جهازك لا يحتوي على شريحة NFC، لذا لا يمكن استخدام خدمات مبادرة وطن التي تتطلب NFC.</string>
+    <string name="result_msg_enabled_but_disabled">جهازك يدعم NFC لكنه معطل حالياً. يرجى تفعيله من الإعدادات.</string>
+
+    <!-- Device Info Labels -->
+    <string name="label_device_model">الموديل</string>
+    <string name="label_device_manufacturer">الشركة</string>
+    <string name="label_android_version">إصدار أندرويد</string>
+    <string name="label_api_level">مستوى API</string>
+
+    <!-- Channel / Brand -->
+    <string name="app_channel">YI_WQ1</string>
+    <string name="channel_label">قناة التطبيق</string>
+    <string name="channel_desc">تابعنا للحصول على التحديثات والدعم</string>
+    <string name="powered_by">مبادرة وطن</string>
+</resources>

@@ -109,39 +109,53 @@ footer h3{margin:0 0 12px;color:#fff;font-size:1.05rem}
 <a id="wf" href="https://wa.me/9647764449581?text=السلام عليكم، عندي استفسار" target="_blank" aria-label="واتساب">💬</a>
 <nav class="tab"><a href="#home">🏠<br>الرئيسية</a><a href="#faq">❓<br>الأسئلة</a><a href="#contact">✉️<br>اسألنا</a><a href="#about">ℹ️<br>من نحن</a></nav>
 <script>
+// ============ الإعدادات ============
+// ضع رابط المشروع والمفتاح العام من Supabase (Project Settings > API)
+const SUPABASE_URL='https://YOUR-PROJECT-REF.supabase.co';
+const SUPABASE_ANON_KEY='YOUR_PUBLIC_ANON_KEY';
+// =====================================
 let allArticles=[];
 
 async function loadArticles(){
+const grid=document.getElementById('g');
 try{
-const res=await fetch('https://api.github.com/repos/aliruy88-dot/iraq-watani/issues?labels=article&state=open&per_page=100',{headers:{Accept:'application/vnd.github+json'}});
+if(SUPABASE_URL&&!SUPABASE_URL.includes('YOUR-PROJECT-REF')&&SUPABASE_ANON_KEY&&!SUPABASE_ANON_KEY.includes('YOUR_PUBLIC')){
+const res=await fetch(SUPABASE_URL+'/rest/v1/articles?select=*&order=created_at.desc',{
+headers:{apikey:SUPABASE_ANON_KEY,Authorization:'Bearer '+SUPABASE_ANON_KEY}
+});
 if(!res.ok)throw new Error('HTTP '+res.status);
-const issues=await res.json();
-allArticles=issues.map(issue=>parseIssue(issue));
+const rows=await res.json();
+allArticles=rows.map(r=>normalizeArticle(r));
+}else{
+const res=await fetch('articles.json?'+Date.now());
+if(!res.ok)throw new Error('HTTP '+res.status);
+const data=await res.json();
+allArticles=(data.articles||data||[]).map(r=>normalizeArticle(r));
+}
 renderHomeCards();
-}catch(e){console.error(e);document.getElementById('g').innerHTML='<div style="grid-column:1/-1;text-align:center;padding:20px;color:#dc2626">فشل تحميل المقالات: '+e.message+'</div>'}
+}catch(e){
+console.error(e);
+grid.innerHTML='<div style="grid-column:1/-1;text-align:center;padding:20px;color:#dc2626">تعذر تحميل المقالات ('+e.message+')</div>';
+}
 }
 
-function parseIssue(issue){
-const labels=issue.labels.map(l=>l.name);
-const category=labels.find(l=>['تطبيقات','حكومية','إرشادية'].includes(l))||'إرشادية';
-let content=issue.body||'';
-let image=null;
-
-// استخراج أول صورة من المحتوى (markdown أو HTML)
-const imgMatch=content.match(/!\[.*?\]\((.*?)\)|<img[^>]+src=["']([^"']+)["']/i);
-if(imgMatch)image=imgMatch[1]||imgMatch[2];
-
-// تنظيف المحتوى من الصور للـ preview
-const cleanContent=content.replace(/!\[.*?\]\(.*?\)/g,'').replace(/<img[^>]*>/g,'').trim();
-
+function normalizeArticle(r){
+const category=['تطبيقات','حكومية','إرشادية'].includes(r.category)?r.category:'إرشادية';
+let content=r.content||'';
+let image=r.image||null;
+if(!image){
+const m=content.match(/!\[.*?\]\((.*?)\)|<img[^>]+src=["']([^"']+)["']/i);
+if(m)image=m[1]||m[2];
+}
+const clean=content.replace(/!\[.*?\]\(.*?\)/g,'').replace(/<img[^>]*>/g,'').trim();
 return{
-id:issue.number,
-title:issue.title,
+id:r.id||r.title,
+title:r.title,
 category:category,
 image:image,
-content:cleanContent,
-date:new Date(issue.created_at).toLocaleDateString('ar-EG',{year:'numeric',month:'long',day:'numeric'}),
-url:issue.html_url
+content:clean,
+date:new Date(r.created_at||Date.now()).toLocaleDateString('ar-EG',{year:'numeric',month:'long',day:'numeric'}),
+url:r.url||''
 };
 }
 
@@ -156,7 +170,7 @@ function showArticle(index){
 const a=allArticles[index];
 if(!a)return;
 const box=document.getElementById('articleBox');
-box.innerHTML=`<span class="tag">${labelFor(a.category)}</span><h1>${escapeHtml(a.title)}</h1><div class="article-meta">${a.date||''}${a.image?' · 🖼️':''}</div>${a.image?`<img src="${a.image}" alt="${escapeHtml(a.title)}" style="width:100%;max-height:400px;object-fit:cover;border-radius:10px;margin-bottom:16px">`:''}<div class="article-content">${a.content}</div><p style="margin-top:16px;font-size:.8rem;color:#5f7568"><a href="${a.url}" target="_blank" rel="noopener">📖 عرض على GitHub</a></p>`;
+box.innerHTML=`<span class="tag">${labelFor(a.category)}</span><h1>${escapeHtml(a.title)}</h1><div class="article-meta">${a.date||''}${a.image?' · 🖼️':''}</div>${a.image?`<img src="${a.image}" alt="${escapeHtml(a.title)}" style="width:100%;max-height:400px;object-fit:cover;border-radius:10px;margin-bottom:16px">`:''}<div class="article-content">${a.content}</div>${a.url?`<p style="margin-top:16px;font-size:.8rem;color:#5f7568"><a href="${a.url}" target="_blank" rel="noopener">📖 عرض المصدر</a></p>`:''}`;
 navigate('#article');
 }
 

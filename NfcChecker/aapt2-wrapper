@@ -1,0 +1,3 @@
+#!/bin/bash
+# Wrapper to run x86_64 aapt2 via qemu-amd64 on ARM64
+exec qemu-amd64 /opt/android-sdk/build-tools/34.0.0/aapt2 "$@"
