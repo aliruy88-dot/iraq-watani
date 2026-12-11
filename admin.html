@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>لوحة تحكم - منصة عراق وطني</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--g:#15803d;--gd:#14532d;--gl:#e6f6ec;--bg:#f2faf5;--ln:#d7eadf;--r:#dc2626;--rd:#991b1b}
+*{box-sizing:border-box}body{margin:0;font-family:Cairo,sans-serif;background:var(--bg);color:#1a2e22;line-height:1.6;min-height:100vh}
+a{color:var(--g);text-decoration:none}.c{max-width:1100px;margin:auto;padding:16px}
+header{background:#fff;border-bottom:3px solid var(--g);position:sticky;top:0;z-index:9;padding:12px 0}
+.nav{display:flex;justify-content:space-between;align-items:center;max-width:1100px;margin:auto;padding:0 12px}
+.logo{font-weight:700;font-size:1.2rem;color:var(--gd)}
+.badge{background:var(--r);color:#fff;padding:4px 10px;border-radius:20px;font-size:.75rem;font-weight:700}
+main{padding:24px 0}
+.grid{display:grid;gap:16px}
+@media(min-width:900px){.grid{grid-template-columns:360px 1fr}}
+.panel{background:#fff;border-radius:14px;padding:16px;border:1px solid var(--ln);box-shadow:0 2px 8px #14532d10}
+.panel h2{margin:0 0 16px;padding-bottom:10px;border-bottom:1px solid var(--ln);color:var(--gd);font-size:1.1rem}
+.field{margin-bottom:14px}
+label{display:block;margin-bottom:6px;font-weight:700;font-size:.9rem;color:#1a2e22}
+input[type=text],input[type=url],textarea,select{width:100%;padding:10px 12px;border:1.5px solid var(--ln);border-radius:10px;font:inherit;font-family:Cairo,sans-serif;background:#fff;transition:border-color .2s}
+input:focus,textarea:focus,select:focus{border-color:var(--g);outline:0}
+textarea{min-height:140px;resize:vertical}
+.btn{background:var(--g);color:#fff;border:0;border-radius:10px;padding:12px 16px;font:inherit;font-weight:700;cursor:pointer;transition:background .2s;width:100%}
+.btn:hover{background:var(--gd)}
+.btn:disabled{background:#9ac9b5;cursor:not-allowed}
+.btn-danger{background:var(--r)}.btn-danger:hover{background:var(--rd)}
+.btn-secondary{background:#fff;color:var(--g);border:1.5px solid var(--g)}
+.btn-secondary:hover{background:var(--gl)}
+.row{display:flex;gap:10px}.row .btn{flex:1}
+.img-preview{margin-top:8px;max-width:100%;border-radius:10px;border:1px solid var(--ln);display:none}
+.articles-list{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:10px;max-height:500px;overflow:auto}
+.article-item{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px;background:var(--gl);border-radius:10px;border:1px solid var(--ln);flex-wrap:wrap}
+.article-info{flex:1;min-width:200px}
+.article-title{font-weight:700;color:#1a2e22;margin-bottom:4px}
+.article-meta{font-size:.75rem;color:#5f7568}
+.article-thumb{width:60px;height:45px;border-radius:6px;object-fit:cover;flex-shrink:0}
+.no-thumb{width:60px;height:45px;border-radius:6px;background:#d7eadf;display:flex;align-items:center;justify-content:center;color:var(--gd);font-size:.7rem}
+.alert{padding:12px 16px;border-radius:10px;margin-bottom:16px;font-weight:700;display:none}
+.alert-success{background:#dcfce7;color:#166534;border:1px solid #86efac}
+.alert-error{background:#fee2e2;color:#991b1b;border:1px solid #fca5a5}
+.alert-info{background:#dbeafe;color:#1e40af;border:1px solid #93c5fd}
+.status{text-align:center;padding:20px;color:#5f7568}
+.loading{display:inline-block;width:18px;height:18px;border:2px solid var(--ln);border-top-color:var(--g);border-radius:50%;animation:spin .8s linear infinite;margin-left:8px;vertical-align:middle}
+@keyframes spin{to{transform:rotate(360deg)}}
+.tabs{display:flex;gap:8px;margin-bottom:16px;border-bottom:1px solid var(--ln);padding-bottom:8px}
+.tab-btn{background:none;border:none;padding:8px 14px;font:inherit;font-weight:700;color:#5f7568;cursor:pointer;border-radius:8px}
+.tab-btn.active{background:var(--gl);color:var(--g)}
+.tab-content{display:none}.tab-content.active{display:block}
+.help{font-size:.8rem;color:#5f7568;margin-top:4px}
+.token-status{padding:10px;border-radius:8px;font-size:.85rem;margin-bottom:16px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.token-ok{background:#dcfce7;color:#166534;border:1px solid #86efac}
+.token-warn{background:#fff3dc;color:#92400e;border:1px solid #fde68a}
+</style></head><body>
+<header><div class="nav"><div class="logo">⚙️ لوحة التحكم</div><a class="badge" href="index.html" target="_blank">معاينة الموقع</a></div></header>
+<main class="c">
+<div class="token-status token-warn" id="tokenStatus">🔑 لم يتم تعيين توكن GitHub — <button class="btn btn-secondary" style="padding:4px 10px;font-size:.75rem" onclick="document.getElementById('tokenModal').style.display='flex'">إعداد التوكن</button></div>
+
+<div class="alert" id="alert"></div>
+
+<div class="tabs">
+<button class="tab-btn active" data-tab="list">📋 المقالات</button>
+<button class="tab-btn" data-tab="add">➕ إضافة</button>
+</div>
+
+<div class="grid">
+<aside class="panel">
+<h2>قائمة المقالات</h2>
+<div id="listView">
+<div class="status" id="listStatus">جاري التحميل... <span class="loading"></span></div>
+<ul class="articles-list" id="articlesList"></ul>
+</div>
+</aside>
+
+<div class="panel">
+<div class="tab-content active" id="tabAdd">
+<h2>إضافة مقال جديد</h2>
+<form id="addForm">
+<div class="field"><label>العنوان *</label><input type="text" name="title" required placeholder="مثال: تجديد جواز السفر خطوة بخطوة"></div>
+<div class="field"><label>القسم *</label><select name="category" required><option value="">اختر القسم</option><option value="تطبيقات">📱 مشاكل تطبيقات</option><option value="حكومية">🛂 معاملات حكومية</option><option value="إرشادية">💡 أدلة إرشادية</option></select></div>
+<div class="field"><label>رابط الصورة (اختياري)</label><input type="url" name="image" placeholder="https://example.com/image.jpg"><div class="help">يمكنك رفع صورة على <a href="https://catbox.moe" target="_blank">catbox.moe</a> ولصق الرابط هنا</div><img class="img-preview" id="imgPreview"></div>
+<div class="field"><label>المحتوى *</label><textarea name="content" required placeholder="اكتب محتوى المقال هنا... يدعم HTML بسيط"></textarea></div>
+<div class="row"><button type="submit" class="btn" id="submitBtn">💾 حفظ ونشر</button><button type="button" class="btn btn-secondary" onclick="resetForm()">إلغاء</button></div>
+</form>
+</div>
+
+<div class="tab-content" id="tabEdit" style="display:none">
+<h2>تعديل مقال</h2>
+<form id="editForm"><input type="hidden" name="id" id="editId">
+<div class="field"><label>العنوان *</label><input type="text" name="title" id="editTitle" required></div>
+<div class="field"><label>القسم *</label><select name="category" id="editCategory" required><option value="تطبيقات">📱 مشاكل تطبيقات</option><option value="حكومية">🛂 معاملات حكومية</option><option value="إرشادية">💡 أدلة إرشادية</option></select></div>
+<div class="field"><label>رابط الصورة</label><input type="url" name="image" id="editImage"><img class="img-preview" id="editImgPreview"></div>
+<div class="field"><label>المحتوى *</label><textarea name="content" id="editContent" required></textarea></div>
+<div class="row"><button type="submit" class="btn">💾 حفظ التغييرات</button><button type="button" class="btn btn-secondary" onclick="showTab('list')">إلغاء</button></div>
+</form>
+</div>
+</div>
+</div>
+</main>
+
+<div id="tokenModal" style="display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:#0008;z-index:100;align-items:center;justify-content:center;padding:20px">
+<div style="background:#fff;border-radius:16px;padding:24px;max-width:520px;width:100%;box-shadow:0 10px 40px #0003">
+<h2 style="margin:0 0 16px;color:var(--gd)">إعداد GitHub Token</h2>
+<p style="color:#5f7568;margin-bottom:16px">لتمكين الحفظ في المستودع، تحتاج <b>Personal Access Token</b> بصلاحية <code>repo</code>.</p>
+<ol style="margin:0 0 16px;padding-right:20px;color:#1a2e22;line-height:2">
+<li>افتح <a href="https://github.com/settings/tokens/new" target="_blank">github.com/settings/tokens/new</a></li>
+<li>اسم التوكن: <code>iraq-watani-admin</code></li>
+<li>Expiration: اختر <b>No expiration</b> (أو مدة طويلة)</li>
+<li>Scopes: حدد <b>repo</b> (كاملاً)</li>
+<li>اضغط <b>Generate token</b> وانسخ التوكن (يبدأ بـ <code>ghp_</code>)</li>
+</ol>
+<div class="field"><label>Personal Access Token</label><input type="password" id="patInput" placeholder="ghp_xxxxxxxxxxxx" style="font-family:monospace"></div>
+<div class="row"><button class="btn" onclick="saveToken()">💾 حفظ التوكن</button><button class="btn btn-secondary" onclick="document.getElementById('tokenModal').style.display='none'">إلغاء</button></div>
+<p class="help">التوكن يُحفظ محليًا في متصفحك فقط (localStorage)، ولا يُرسل لأي مكان سوى GitHub API.</p>
+</div>
+</div>
+
+<script>
+const REPO_OWNER='aliruy88-dot',REPO_NAME='iraq-watani',BRANCH='main',ARTICLES_PATH='articles.json';
+let articles=[],token='';
+
+const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s);
+const alertEl=$('#alert'),listEl=$('#articlesList'),statusEl=$('#listStatus'),tokenStatusEl=$('#tokenStatus');
+
+function showAlert(msg,type='info'){alertEl.textContent=msg;alertEl.className='alert alert-'+type;alertEl.style.display='block';setTimeout(()=>alertEl.style.display='none',5000)}
+function showTab(t){$$('.tab-btn').forEach(b=>b.classList.toggle('active',b.dataset.tab===t));$$('.tab-content').forEach(c=>c.classList.toggle('active',c.id==='tab'+t.charAt(0).toUpperCase()+t.slice(1)));if(t==='list')loadArticles()}
+
+function loadToken(){const t=localStorage.getItem('gh_pat');if(t){token=t;tokenStatusEl.className='token-status token-ok';tokenStatusEl.innerHTML='✅ توكن محفوظ — <button class="btn btn-secondary" style="padding:4px 10px;font-size:.75rem" onclick="clearToken()">مسح</button>';loadArticles()}else{tokenStatusEl.className='token-status token-warn';tokenStatusEl.innerHTML='🔑 لم يتم تعيين توكن GitHub — <button class="btn btn-secondary" style="padding:4px 10px;font-size:.75rem" onclick="document.getElementById(\'tokenModal\').style.display=\'flex\'">إعداد التوكن</button>'}}
+function saveToken(){const t=$('#patInput').value.trim();if(!t.startsWith('ghp_')){showAlert('التوكن يجب أن يبدأ بـ ghp_','error');return}localStorage.setItem('gh_pat',t);token=t;document.getElementById('tokenModal').style.display='none';loadToken()}
+function clearToken(){localStorage.removeItem('gh_pat');token='';loadToken()}
+
+async function api(path,opts={}){if(!token)throw new Error('لا يوجد توكن');const res=await fetch(`https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}${path}`,{...opts,headers:{Authorization:`Bearer ${token}`,Accept:'application/vnd.github+json',...(opts.headers||{})}});if(!res.ok){const e=await res.json().catch(()=>({}));throw new Error(e.message||`HTTP ${res.status}`)}return res.json()}
+
+async function getFileSha(){try{const d=await api(`/contents/${ARTICLES_PATH}?ref=${BRANCH}`);return d.sha}catch{return null}}
+async function loadArticles(){statusEl.innerHTML='جاري التحميل... <span class="loading"></span>';listEl.innerHTML='';try{const d=await api(`/contents/${ARTICLES_PATH}?ref=${BRANCH}`);const content=JSON.parse(atob(d.content.replace(/\n/g,'')));articles=content.articles||[];renderList()}catch(e){if(e.message.includes('404')){articles=[];renderList();showAlert('ملف المقالات غير موجود، سيتم إنشاؤه عند الحفظ الأول','info')}else{statusEl.textContent='خطأ: '+e.message;showAlert('فشل التحميل: '+e.message,'error')}}}
+function renderList(){if(!articles.length){statusEl.textContent='لا توجد مقالات بعد';listEl.innerHTML='';return}statusEl.textContent='';listEl.innerHTML=articles.map((a,i)=>`<li class="article-item"><div class="article-info"><div class="article-title">${escapeHtml(a.title)}</div><div class="article-meta">${a.category} • ${a.date||'بدون تاريخ'}${a.image?' • 🖼️':''}</div></div><img class="article-thumb" src="${a.image||''}" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" alt=""><div class="no-thumb" style="display:none">لا صورة</div><div style="display:flex;gap:6px"><button class="btn btn-secondary" style="padding:6px 10px;font-size:.75rem" onclick="editArticle(${i})">تعديل</button><button class="btn btn-danger" style="padding:6px 10px;font-size:.75rem" onclick="deleteArticle(${i})">حذف</button></div></li>`).join('')}
+
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]))}
+
+$('#addForm').onsubmit=async e=>{e.preventDefault();if(!token){showAlert('يرجى إعداد التوكن أولاً','error');return}const fd=new FormData(e.target);const btn=$('#submitBtn');btn.disabled=true;btn.textContent='جاري النشر...';try{const article={title:fd.get('title').trim(),category:fd.get('category'),image:fd.get('image').trim()||null,content:fd.get('content').trim(),date:new Date().toLocaleDateString('ar-EG',{year:'numeric',month:'long',day:'numeric'})};articles.unshift(article);await saveArticles();showAlert('✅ تم نشر المقال بنجاح','success');resetForm();showTab('list')}catch(err){showAlert('❌ خطأ: '+err.message,'error')}finally{btn.disabled=false;btn.textContent='💾 حفظ ونشر'}}
+
+$('#editForm').onsubmit=async e=>{e.preventDefault();if(!token){showAlert('يرجى إعداد التوكن أولاً','error');return}const i=parseInt($('#editId').value);articles[i]={title:$('#editTitle').value.trim(),category:$('#editCategory').value,image:$('#editImage').value.trim()||null,content:$('#editContent').value.trim(),date:articles[i].date};try{await saveArticles();showAlert('✅ تم تحديث المقال','success');showTab('list')}catch(err){showAlert('❌ خطأ: '+err.message,'error')}}
+
+async function saveArticles(){const content={articles,updated:new Date().toISOString()};const sha=await getFileSha();await api(`/contents/${ARTICLES_PATH}`,{method:'PUT',body:JSON.stringify({message:`تحديث المقالات: ${new Date().toLocaleString('ar-EG')}`,content:btoa(JSON.stringify(content,null,2)),branch:BRANCH,sha})});renderList()}
+
+function editArticle(i){const a=articles[i];$('#editId').value=i;$('#editTitle').value=a.title;$('#editCategory').value=a.category;$('#editImage').value=a.image||'';$('#editContent').value=a.content;$('#editImgPreview').src=a.image||'';$('#editImgPreview').style.display=a.image?'block':'none';showTab('edit');$$('.tab-btn')[1].click()}
+
+async function deleteArticle(i){if(!confirm('حذف هذا المقال نهائيًا؟'))return;articles.splice(i,1);try{await saveArticles();showAlert('🗑️ تم الحذف','success')}catch(err){showAlert('❌ خطأ: '+err.message,'error')}}
+
+function resetForm(){$('#addForm').reset();$('#imgPreview').style.display='none';$('#imgPreview').src=''}
+
+$$('input[name="image"]').forEach(inp=>inp.oninput=e=>{const p=e.target.id==='editImage'?$('#editImgPreview'):$('#imgPreview');p.src=e.target.value;p.style.display=e.target.value?'block':'none'});
+
+$$('.tab-btn').forEach(b=>b.onclick=()=>showTab(b.dataset.tab));
+
+loadToken();
+</script></body></html>

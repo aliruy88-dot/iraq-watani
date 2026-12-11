@@ -20,9 +20,10 @@ header{display:none;background:#fff;border-bottom:3px solid var(--g);position:st
 .chip{background:#fff;border-radius:12px;padding:8px;text-align:center;font-weight:700;border:1.5px solid var(--ln);color:var(--gd);cursor:pointer}
 .chip:hover{background:var(--g);color:#fff}
 .grid{display:grid;gap:12px;margin:12px 0}
-.card{background:#fff;border-radius:14px;display:flex;overflow:hidden;box-shadow:0 3px 12px #14532d18;color:inherit;border:1px solid var(--ln)}
+.card{background:#fff;border-radius:14px;display:flex;overflow:hidden;box-shadow:0 3px 12px #14532d18;color:inherit;border:1px solid var(--ln);text-decoration:none}
 .th{width:80px;min-height:92px;background:linear-gradient(135deg,#dcfce7,#bbf7d0);display:flex;align-items:center;justify-content:center;font-size:2rem;flex-shrink:0}
-.cb{padding:10px 12px}.tag{background:var(--gl);color:var(--g);font-size:.72rem;font-weight:700;padding:2px 10px;border-radius:20px}
+.card-img{width:80px;min-height:92px;object-fit:cover;flex-shrink:0}
+.cb{padding:10px 12px}.tag{background:var(--gl);color:var(--g);font-size:.72rem;font-weight:700;padding:2px 10px;border-radius:20px;display:inline-block}
 .cb h3{margin:4px 0;font-size:.95rem;color:#1a2e22}.cb p{margin:0;font-size:.8rem;color:#5f7568}
 .box{background:#fff;border-radius:14px;padding:16px;margin:14px 0;border:1px solid var(--ln)}
 .box h1,.box h2,#faq h1{color:var(--gd)}
@@ -42,7 +43,9 @@ footer h3{margin:0 0 12px;color:#fff;font-size:1.05rem}
 .tab a{text-align:center;font-size:.72rem;font-weight:700;flex:1;color:var(--gd)}
 #wf{position:fixed;right:14px;bottom:76px;width:56px;height:56px;border-radius:50%;background:#25d366;color:#fff;font-size:1.7rem;display:flex;align-items:center;justify-content:center;z-index:20;box-shadow:0 4px 14px #0005}
 .pg{display:none}.pg.on{display:block}
-@media(min-width:800px){header{display:block}.tab{display:none}body{padding:0}.grid{grid-template-columns:1fr 1fr}.card{flex-direction:column}.th{width:auto;height:100px}#wf{bottom:20px}.hero h1{font-size:2.2rem}.flag{width:56px;height:38px}.flag i{font-size:9px}}
+.article-content img{max-width:100%;height:auto;border-radius:8px}
+.article-meta{font-size:.85rem;color:#5f7568;margin-bottom:12px}
+@media(min-width:800px){header{display:block}.tab{display:none}body{padding:0}.grid{grid-template-columns:1fr 1fr}.card{flex-direction:column}.th{width:auto;height:100px}.card-img{width:auto;height:100px}#wf{bottom:20px}.hero h1{font-size:2.2rem}.flag{width:56px;height:38px}.flag i{font-size:9px}}
 </style></head><body>
 <header><div class="c nav">
 <nav class="menu"><a href="#home">الرئيسية</a><a href="#home" onclick="k('تطبيقات')">مشاكل تطبيقات</a><a href="#home" onclick="k('حكومية')">معاملات حكومية</a><a href="#home" onclick="k('إرشادية')">أدلة إرشادية</a><a href="#about">من نحن</a><a href="#faq">الأسئلة</a><a href="#contact">تواصل معنا</a></nav></div></header>
@@ -50,26 +53,15 @@ footer h3{margin:0 0 12px;color:#fff;font-size:1.05rem}
 <section class="pg" id="home"><div class="hero"><h1><span class="flag"><i>الله أكبر</i></span>منصة عراق وطني</h1>
 <input class="s" id="q" placeholder="ابحث عن مقال..." oninput="f()"></div>
 <div class="c"><div class="chips"><div class="chip" onclick="k('')">الكل</div><div class="chip" onclick="k('تطبيقات')">مشاكل تطبيقات</div><div class="chip" onclick="k('حكومية')">معاملات حكومية</div><div class="chip" onclick="k('إرشادية')">أدلة إرشادية</div></div>
-<div class="grid" id="g">
-<a class="card" href="#nfc"><div class="th">📡</div><div class="cb"><span class="tag">مشاكل تطبيقات</span><h3>تطبيق كاشف NFC</h3><p>اعرف هل جهازك يدعم NFC وكيف تفعّله.</p></div></a>
-<a class="card" href="#art"><div class="th">🛂</div><div class="cb"><span class="tag">معاملات حكومية</span><h3>تجديد جواز السفر خطوة بخطوة</h3><p>المستندات والرسوم والخطوات.</p></div></a>
-<a class="card" href="#art"><div class="th">📱</div><div class="cb"><span class="tag">مشاكل تطبيقات</span><h3>حل مشكلة رمز التحقق</h3><p>خطوات بسيطة للحل.</p></div></a>
-<a class="card" href="#art"><div class="th">🪪</div><div class="cb"><span class="tag">معاملات حكومية</span><h3>تجديد الهوية إلكترونيًا</h3><p>بدون زيارة المكتب.</p></div></a>
-<a class="card" href="#art"><div class="th">💡</div><div class="cb"><span class="tag">أدلة إرشادية</span><h3>كيف تقدّم على المبادرات الحكومية</h3><p>الشروط وخطوات التقديم.</p></div></a>
-</div></div></section>
+<div class="grid" id="g"><div class="status" style="grid-column:1/-1;text-align:center;padding:20px;color:#5f7568">جاري تحميل المقالات... <span class="loading" style="display:inline-block;width:18px;height:18px;border:2px solid var(--ln);border-top-color:var(--g);border-radius:50%;animation:spin .8s linear infinite;margin-right:8px;vertical-align:middle"></span></div></div></section>
+
+<section class="pg" id="article"><div class="c"><div class="box" id="articleBox"></div></div></section>
 
 <section class="pg" id="nfc"><div class="c"><div class="box"><span class="tag">مشاكل تطبيقات</span><h1>تطبيق كاشف NFC</h1>
 <p>تطبيق كاشف ميزة NFC يتحقق لك إن كان جهازك يدعم هذه الميزة أم لا. وإذا كان جهازك يدعمها ولا تعرف من أين تُفعَّل، فالتطبيق يسهّل عليك الأمر.</p>
 <a class="btn" href="https://files.catbox.moe/68s2x9.apk" target="_blank" rel="noopener">⬇️ تحميل تطبيق كاشف NFC</a>
 <div class="note"><b>ℹ ملاحظة:</b> بعد التحميل افتح الملف لتثبيته. وقد يطلب جهازك السماح بالتثبيت من هذا المصدر.</div>
 </div></div></section>
-
-<section class="pg" id="art"><div class="c"><div class="box"><span class="tag">معاملات حكومية</span><h1>تجديد جواز السفر خطوة بخطوة</h1>
-<small>١١ ديسمبر ٢٠٢٦ · ⏱ ٥ دقائق قراءة</small>
-<div class="warn"><b>⚠ تنبيه:</b> تأكد من صلاحية الجواز المطلوبة للسفر (نص تجريبي).</div>
-<h2>الخطوات</h2><ol><li>سجّل الدخول للمنصة الرسمية.</li><li>اختر «تجديد جواز السفر».</li><li>راجع بياناتك.</li><li>سدّد الرسوم.</li><li>انتظر الإشعار.</li></ol>
-<div class="note"><b>ℹ ملاحظة مهمة:</b> الرسوم نص تجريبي.</div>
-<h3>التعليقات</h3><input placeholder="الاسم"><textarea rows="3" placeholder="تعليقك"></textarea><button class="btn">إرسال التعليق</button></div></div></section>
 
 <section class="pg" id="about"><div class="c"><div class="box">
 <h1>من نحن</h1>
@@ -118,9 +110,41 @@ footer h3{margin:0 0 12px;color:#fff;font-size:1.05rem}
 <a id="wf" href="https://wa.me/9647764449581?text=السلام عليكم، عندي استفسار" target="_blank" aria-label="واتساب">💬</a>
 <nav class="tab"><a href="#home">🏠<br>الرئيسية</a><a href="#faq">❓<br>الأسئلة</a><a href="#contact">✉️<br>اسألنا</a><a href="#about">ℹ️<br>من نحن</a></nav>
 <script>
-function r(){var h=(location.hash||'#home').slice(1);if(!document.getElementById(h))h='home';
-document.querySelectorAll('.pg').forEach(function(e){e.classList.toggle('on',e.id==h)});scrollTo(0,0)}
+let allArticles=[];
+
+async function loadArticles(){
+try{
+const res=await fetch('articles.json?v='+Date.now());
+const data=await res.json();
+allArticles=data.articles||[];
+renderHomeCards();
+}catch(e){console.error(e);document.getElementById('g').innerHTML='<div style="grid-column:1/-1;text-align:center;padding:20px;color:#dc2626">فشل تحميل المقالات</div>'}
+}
+
+function renderHomeCards(filter=''){
+const grid=document.getElementById('g');
+const filtered=filter?allArticles.filter(a=>a.category===filter):allArticles;
+if(!filtered.length){grid.innerHTML='<div style="grid-column:1/-1;text-align:center;padding:20px;color:#5f7568">لا توجد مقالات في هذا القسم</div>';return}
+grid.innerHTML=filtered.map((a,i)=>`<a class="card" href="#article" onclick="showArticle(${allArticles.indexOf(a)})">${a.image?`<img class="card-img" src="${a.image}" alt="">`:`<div class="th">${iconFor(a.category)}</div>`}<div class="cb"><span class="tag">${labelFor(a.category)}</span><h3>${escapeHtml(a.title)}</h3><p>${escapeHtml(a.content.slice(0,100))}...</p></div></a>`).join('');
+}
+
+function showArticle(index){
+const a=allArticles[index];
+if(!a)return;
+const box=document.getElementById('articleBox');
+box.innerHTML=`<span class="tag">${labelFor(a.category)}</span><h1>${escapeHtml(a.title)}</h1><div class="article-meta">${a.date||''}${a.image?' · 🖼️':''}</div>${a.image?`<img src="${a.image}" alt="${escapeHtml(a.title)}" style="width:100%;max-height:400px;object-fit:cover;border-radius:10px;margin-bottom:16px">`:''}<div class="article-content">${a.content}</div>`;
+navigate('#article');
+}
+
+function iconFor(cat){return cat==='تطبيقات'?'📱':cat==='حكومية'?'🛂':'💡'}
+function labelFor(cat){return cat==='تطبيقات'?'مشاكل تطبيقات':cat==='حكومية'?'معاملات حكومية':'أدلة إرشادية'}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+
+function r(){var h=(location.hash||'#home').slice(1);if(!document.getElementById(h))h='home';document.querySelectorAll('.pg').forEach(function(e){e.classList.toggle('on',e.id==h)});scrollTo(0,0)}
 function f(){var v=document.getElementById('q').value;document.querySelectorAll('#g .card').forEach(function(c){c.style.display=c.textContent.indexOf(v)>-1?'':'none'})}
-function k(t){document.querySelectorAll('#g .card').forEach(function(c){c.style.display=c.textContent.indexOf(t)>-1?'':'none'})}
+function k(t){renderHomeCards(t);document.querySelectorAll('.chip').forEach(c=>c.classList.toggle('active',c.onclick.toString().includes(t?`'${t}'`:"''")))}
 addEventListener('hashchange',r);r();
-</script></body></html>
+loadArticles();
+</script>
+<style>@keyframes spin{to{transform:rotate(360deg)}}.chip.active{background:var(--g);color:#fff}</style>
+</body></html>
