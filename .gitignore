@@ -1,0 +1,6 @@
+watan-training-android/
+watan-training/
+*.jks
+*.keystore
+local.properties
+build/
