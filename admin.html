@@ -37,7 +37,6 @@ textarea{min-height:140px;resize:vertical}
 .upload-hint{font-size:.8rem;color:#5f7568;margin-top:4px}
 .file-info{display:flex;align-items:center;justify-content:space-between;margin-top:12px;padding:10px;background:var(--gl);border-radius:8px;display:none}
 .file-name{font-size:.85rem;color:#1a2e22}
-.file-size{font-size:.75rem;color:#5f7568}
 .btn-remove{background:none;border:none;color:var(--r);font-weight:700;cursor:pointer;padding:4px 8px}
 .articles-list{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:10px;max-height:500px;overflow:auto}
 .article-item{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px;background:var(--gl);border-radius:10px;border:1px solid var(--ln);flex-wrap:wrap}
@@ -54,31 +53,23 @@ textarea{min-height:140px;resize:vertical}
 .tab-btn.active{background:var(--gl);color:var(--g)}
 .tab-content{display:none}.tab-content.active{display:block}
 .help{font-size:.8rem;color:#5f7568;margin-top:4px}
-.token-box{background:#fff;border:1px solid var(--ln);border-radius:10px;padding:16px;margin-bottom:16px}
-.token-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px}
-.token-input{flex:1;min-width:200px}
-.token-status-text{font-size:.85rem;padding:8px 12px;border-radius:8px;display:inline-block}
-.token-ok{background:#dcfce7;color:#166534;border:1px solid #86efac}
-.token-warn{background:#fff3dc;color:#92400e;border:1px solid #fde68a}
-.msg{padding:10px 12px;border-radius:8px;margin:8px 0;font-weight:700;display:none}
-.msg-ok{background:#dcfce7;color:#166534;border:1px solid #86efac;display:block}
-.msg-err{background:#fee2e2;color:#991b1b;border:1px solid #fca5a5;display:block}
+.token-bar{background:#fff;border:1px solid var(--ln);border-radius:10px;padding:12px;margin-bottom:16px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.token-bar input{flex:1;min-width:180px}
+.token-bar .msg{font-size:.85rem;padding:6px 10px;border-radius:6px;background:#fff3dc;color:#92400e;border:1px solid #fde68a}
+.token-bar .msg.ok{background:#dcfce7;color:#166534;border-color:#86efac}
 .upload-progress{margin-top:8px;height:6px;background:var(--ln);border-radius:3px;overflow:hidden;display:none}
 .upload-progress-bar{height:100%;background:var(--g);width:0%;transition:width .3s}
+.locked{filter:grayscale(1) opacity(.6);pointer-events:none}
 </style></head><body>
 <header><div class="nav"><div class="logo">⚙️ لوحة التحكم</div><a class="badge" href="index.html" target="_blank">معاينة الموقع</a></div></header>
 <main class="c">
 
-<div class="token-box" id="tokenBox">
-<div class="token-row">
-<span>🔑 توكن GitHub:</span>
-<input type="password" id="patInput" class="token-input" placeholder="ghp_xxxxxxxxxxxx" style="font-family:monospace">
-<button class="btn" id="btnSave" style="width:auto">💾 حفظ</button>
+<div class="token-bar" id="tokenBar">
+<input type="password" id="patInput" placeholder="ghp_xxxxxxxxxxxx (أو افتح الرابط المحفوظ)" style="font-family:monospace">
+<button class="btn" id="btnSave" style="width:auto">💾 حفظ للجلسة</button>
 <button class="btn btn-secondary" id="btnClear" style="width:auto">🗑️ مسح</button>
-<button class="btn btn-secondary" id="btnTest" style="width:auto">🧪 اختبار</button>
-</div>
-<div id="tokenMsg" class="msg msg-err">جاري التحقق...</div>
-<div id="tokenStatusText" class="token-status-text token-warn">غير محفوظ</div>
+<a class="btn btn-secondary" id="btnBookmark" style="width:auto;text-decoration:none;display:flex;align-items:center" href="#" target="_blank">⭐ احفظ هذا الرابط</a>
+<span id="tokenMsg" class="msg">أدخل التوكن أو افتح الرابط المحفوظ</span>
 </div>
 
 <div class="tabs">
@@ -90,7 +81,7 @@ textarea{min-height:140px;resize:vertical}
 <aside class="panel">
 <h2>قائمة المقالات</h2>
 <div id="listView">
-<div class="status" id="listStatus">جاري التحميل... <span class="loading"></span></div>
+<div class="status" id="listStatus">🔒 أدخل التوكن لتحميل المقالات</div>
 <ul class="articles-list" id="articlesList"></ul>
 </div>
 </aside>
@@ -106,7 +97,7 @@ textarea{min-height:140px;resize:vertical}
 <div class="upload-area" id="uploadArea" onclick="document.getElementById('imageInput').click()">
 <div class="upload-icon">📷</div>
 <div class="upload-text">اضغط أو اسحب صورة هنا</div>
-<div class="upload-hint">PNG, JPG, WebP — الحد الأقصى 1 ميجابايت (سيتم ضغطها تلقائيًا)</div>
+<div class="upload-hint">PNG, JPG, WebP — يتم ضغطها تلقائياً</div>
 <input type="file" id="imageInput" accept="image/*" style="display:none" onchange="handleFileSelect(this, 'add')">
 </div>
 <div class="file-info" id="fileInfoAdd">
@@ -116,7 +107,7 @@ textarea{min-height:140px;resize:vertical}
 <div class="upload-progress" id="uploadProgressAdd"><div class="upload-progress-bar" id="uploadProgressBarAdd"></div></div>
 <img class="img-preview" id="imgPreviewAdd">
 </div>
-<div class="field"><label>المحتوى *</label><textarea name="content" required placeholder="اكتب محتوى المقال هنا... يدعم HTML بسيط"></textarea></div>
+<div class="field"><label>المحتوى *</label><textarea name="content" required placeholder="اكتب محتوى المقال... يدعم HTML بسيط"></textarea></div>
 <div class="row"><button type="submit" class="btn" id="submitBtn">💾 حفظ ونشر</button><button type="button" class="btn btn-secondary" onclick="resetForm()">إلغاء</button></div>
 </form>
 </div>
@@ -154,46 +145,82 @@ const REPO_OWNER='aliruy88-dot',REPO_NAME='iraq-watani',BRANCH='main',ARTICLES_P
 let articles=[],token='',pendingUpload=null;
 
 const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s);
-const msgEl=$('#tokenMsg'),statusText=$('#tokenStatusText'),listEl=$('#articlesList'),statusEl=$('#listStatus');
+const msgEl=$('#tokenMsg'),listEl=$('#articlesList'),statusEl=$('#listStatus'),mainEl=$('main');
 
-function setMsg(text,ok){msgEl.textContent=text;msgEl.className='msg '+(ok?'msg-ok':'msg-err');}
-function setStatus(text,ok){statusText.textContent=text;statusText.className='token-status-text '+(ok?'token-ok':'token-warn');}
+// ---- توكن من الرابط ?token=ghp_xxx ----
+function getTokenFromURL(){
+const u=new URLSearchParams(location.search);
+const t=u.get('token');
+if(t && t.startsWith('ghp_')){history.replaceState(null,'',location.pathname);return t}
+return null;
+}
 
-function loadToken(){
-const t=localStorage.getItem('gh_pat');
+// ---- حفظ/استرجاع من localStorage/cookie/sessionStorage ----
+function saveTokenStorage(t){
+try{localStorage.setItem('gh_pat',t);return true}catch(e){
+try{document.cookie='gh_pat='+encodeURIComponent(t)+';max-age=31536000;path=/;SameSite=Lax';return true}catch(e2){
+try{sessionStorage.setItem('gh_pat',t);return true}catch(e3){return false}}}}
+function loadTokenStorage(){
+try{const v=localStorage.getItem('gh_pat');if(v)return v}catch(e){}
+try{const m=document.cookie.match(/gh_pat=([^;]+)/);if(m)return decodeURIComponent(m[1])}catch(e){}
+try{const v=sessionStorage.getItem('gh_pat');if(v)return v}catch(e){}
+return null;
+}
+function clearTokenStorage(){
+try{localStorage.removeItem('gh_pat')}catch(e){}
+try{document.cookie='gh_pat=;max-age=0;path=/;SameSite=Lax'}catch(e){}
+try{sessionStorage.removeItem('gh_pat')}catch(e){}
+}
+
+function setMsg(text,ok){msgEl.textContent=text;msgEl.className='msg '+(ok?'ok':'');}
+function setUI(ready){
+mainEl.classList.toggle('locked',!ready);
+statusEl.textContent=ready?'جاري التحميل... <span class="loading"></span>':'🔒 أدخل التوكن لتحميل المقالات';
+if(ready)loadArticles();
+}
+
+// ---- تهيئة ----
+const urlToken=getTokenFromURL();
+const storedToken=loadTokenStorage();
+token=urlToken||storedToken||'';
+
 const inp=$('#patInput');
-if(t){token=t;inp.value=t;setMsg('✅ توكن محفوظ من قبل',true);setStatus('✅ جاهز',true);loadArticles()}
-else{setMsg('⚠️ لم يتم حفظ توكن بعد',false);setStatus('❌ غير محفوظ',false);}
+if(token){inp.value=token;setMsg('✅ توكن جاهز',true);setUI(true);}
+else{setMsg('⚠️ أدخل التوكن للبدء',false);setUI(false);}
+
+// تحديث رابط المفضلة
+function updateBookmark(){
+const base=location.origin+location.pathname;
+$('#btnBookmark').href=base+'?token='+encodeURIComponent(token);
 }
 
-function testStorage(){
-try{localStorage.setItem('test','ok');const v=localStorage.getItem('test');localStorage.removeItem('test');
-setMsg('✅ localStorage يعمل: '+v,true);setStatus('✅ التخزين متاح',true);}
-catch(e){setMsg('❌ localStorage معطل: '+e.message,false);setStatus('❌ التخزين معطل',false);}
-}
+// أحداث الأزرار
+$('#btnSave').onclick=()=>{
+const t=inp.value.trim();
+if(!t.startsWith('ghp_')){setMsg('❌ التوكن يجب أن يبدأ بـ ghp_',false);inp.focus();return}
+token=t;
+if(saveTokenStorage(t)){setMsg('✅ تم الحفظ للجلسات القادمة',true);}else{setMsg('⚠️ محفوظ للجلسة الحالية فقط (التخزين معطل)',true);}
+updateBookmark();
+setUI(true);
+};
+$('#btnClear').onclick=()=>{
+clearTokenStorage();
+token='';inp.value='';setMsg('🗑️ تم المسح',true);updateBookmark();setUI(false);
+};
+inp.addEventListener('keydown',e=>{if(e.key==='Enter')$('#btnSave').click();});
 
-function saveToken(){
-const t=$('#patInput').value.trim();
-if(!t.startsWith('ghp_')){setMsg('❌ التوكن يجب أن يبدأ بـ ghp_',false);$('#patInput').focus();return}
-try{localStorage.setItem('gh_pat',t);token=t;setMsg('✅ تم الحفظ بنجاح!',true);setStatus('✅ جاهز',true);loadArticles();}
-catch(e){setMsg('❌ فشل الحفظ: '+e.message,false);setStatus('❌ خطأ',false);}
-}
-
-function clearToken(){
-localStorage.removeItem('gh_pat');token='';$('#patInput').value='';setMsg('🗑️ تم المسح',true);setStatus('❌ غير محفوظ',false);loadArticles();
-}
-
+// ---- API ----
 async function api(path,opts={}){
 if(!token)throw new Error('لا يوجد توكن');
 const res=await fetch(`https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}${path}`,{...opts,headers:{Authorization:`Bearer ${token}`,Accept:'application/vnd.github+json',...(opts.headers||{)}});
 if(!res.ok){const e=await res.json().catch(()=>({}));throw new Error(e.message||`HTTP ${res.status}`);}
 return res.json();
 }
-
 async function getFileSha(path){
 try{const d=await api(`/contents/${path}?ref=${BRANCH}`);return d.sha}catch{return null}
 }
 
+// ---- ضغط صورة ----
 function compressImage(file,maxWidth=800,maxSizeKB=1000){
 return new Promise((resolve,reject)=>{
 const reader=new FileReader();
@@ -208,6 +235,7 @@ reader.onerror=reject;reader.readAsDataURL(file);
 })};
 }
 
+// ---- رفع صورة ----
 function handleFileSelect(input,mode){
 const file=input.files[0];if(!file)return;
 if(!file.type.startsWith('image/')){setMsg('❌ اختر ملف صورة',false);input.value='';return}
@@ -224,7 +252,6 @@ pendingUpload={dataUrl,fileName:file.name,mode};
 setMsg('✅ تم تجهيز الصورة، اضغط حفظ',true);
 }).catch(()=>{setMsg('❌ فشل معالجة الصورة',false);input.value='';clearFile(mode);});
 }
-
 function clearFile(mode){
 const isAdd=mode==='add';
 $(`#imageInput${isAdd?'':'Edit'}`).value='';
@@ -234,7 +261,6 @@ $(`#imgPreview${isAdd?'Add':'Edit'}`).style.display='none';
 $(`#imgPreview${isAdd?'Add':'Edit'}`).src='';
 pendingUpload=null;
 }
-
 async function uploadImage(dataUrl,fileName){
 const base64=dataUrl.split(',')[1];
 const ext=fileName.split('.').pop().toLowerCase();
@@ -245,8 +271,10 @@ await api(`/contents/${path}`,{method:'PUT',body:JSON.stringify({message:`رفع
 return `https://raw.githubusercontent.com/${REPO_OWNER}/${REPO_NAME}/${BRANCH}/${path}`;
 }
 
+// ---- مقالات ----
 async function getFileShaArticles(){try{const d=await api(`/contents/${ARTICLES_PATH}?ref=${BRANCH}`);return d.sha}catch{return null}}
-async function loadArticles(){statusEl.innerHTML='جاري التحميل... <span class="loading"></span>';listEl.innerHTML='';
+async function loadArticles(){
+statusEl.innerHTML='جاري التحميل... <span class="loading"></span>';listEl.innerHTML='';
 try{const d=await api(`/contents/${ARTICLES_PATH}?ref=${BRANCH}`);const content=JSON.parse(atob(d.content.replace(/\n/g,'')));articles=content.articles||[];renderList();}
 catch(e){if(e.message.includes('404')){articles=[];renderList();setMsg('ℹ️ ملف المقالات غير موجود، سيُنشأ عند الحفظ الأول',true);}else{statusEl.textContent='خطأ: '+e.message;setMsg('❌ فشل التحميل: '+e.message,false);}}}
 function renderList(){if(!articles.length){statusEl.textContent='لا توجد مقالات بعد';listEl.innerHTML='';return}
@@ -269,18 +297,10 @@ try{await saveArticles();setMsg('✅ تم تحديث المقال',true);showTab
 async function saveArticles(){const content={articles,updated:new Date().toISOString()};const sha=await getFileShaArticles();await api(`/contents/${ARTICLES_PATH}`,{method:'PUT',body:JSON.stringify({message:`تحديث المقالات: ${new Date().toLocaleString('ar-EG')}`,content:btoa(JSON.stringify(content,null,2)),branch:BRANCH,sha})});renderList();pendingUpload=null;}
 
 function editArticle(i){const a=articles[i];$('#editId').value=i;$('#editTitle').value=a.title;$('#editCategory').value=a.category;$('#editContent').value=a.content;clearFile('edit');if(a.image){$('#imgPreviewEdit').src=a.image;$('#imgPreviewEdit').style.display='block';$('#fileNameEdit').textContent='الصورة الحالية';$('#fileInfoEdit').style.display='flex';}showTab('edit');$$('.tab-btn')[1].click();}
-
 async function deleteArticle(i){if(!confirm('حذف هذا المقال نهائيًا؟'))return;articles.splice(i,1);try{await saveArticles();setMsg('🗑️ تم الحذف',true);}catch(err){setMsg('❌ خطأ: '+err.message,false);}}
-
 function resetForm(){$('#addForm').reset();clearFile('add');}
-
 function showTab(t){$$('.tab-btn').forEach(b=>b.classList.toggle('active',b.dataset.tab===t));$$('.tab-content').forEach(c=>c.classList.toggle('active',c.id==='tab'+t.charAt(0).toUpperCase()+t.slice(1)));if(t==='list')loadArticles();}
 $$('.tab-btn').forEach(b=>b.onclick=()=>showTab(b.dataset.tab));
-
-$('#btnSave').onclick=saveToken;
-$('#btnClear').onclick=clearToken;
-$('#btnTest').onclick=testStorage;
-$('#patInput').addEventListener('keydown',e=>{if(e.key==='Enter')saveToken();});
 
 // Drag & drop
 ['add','edit'].forEach(mode=>{const area=$('#uploadArea'+(mode==='add'?'':'Edit')),input=$('#imageInput'+(mode==='add'?'':'Edit'));
@@ -288,5 +308,5 @@ $('#patInput').addEventListener('keydown',e=>{if(e.key==='Enter')saveToken();});
 ['dragleave','drop'].forEach(ev=>area.addEventListener(ev,e=>{e.preventDefault();area.classList.remove('dragover');}));
 area.addEventListener('drop',e=>{const f=e.dataTransfer.files[0];if(f){input.files=e.dataTransfer.files;handleFileSelect(input,mode);}});});
 
-loadToken();
+updateBookmark();
 </script></body></html>
