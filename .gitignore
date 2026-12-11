@@ -1,6 +1,9 @@
 watan-training-android/
 watan-training/
+NfcChecker/
 *.jks
 *.keystore
 local.properties
 build/
+.gradle/
+*.jar
