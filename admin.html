@@ -66,7 +66,15 @@ textarea{min-height:140px;resize:vertical}
 </style></head><body>
 <header><div class="nav"><div class="logo">⚙️ لوحة التحكم</div><a class="badge" href="index.html" target="_blank">معاينة الموقع</a></div></header>
 <main class="c">
-<div class="token-status token-warn" id="tokenStatus">🔑 لم يتم تعيين توكن GitHub — <button class="btn btn-secondary" style="padding:4px 10px;font-size:.75rem" onclick="document.getElementById('tokenModal').style.display='flex'">إعداد التوكن</button></div>
+<div class="token-status token-warn" id="tokenStatus">
+  <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
+    <span>🔑 توكن GitHub:</span>
+    <input type="password" id="patInputInline" placeholder="ghp_xxxxxxxxxxxx" style="flex:1;min-width:200px;padding:8px 12px;border:1.5px solid var(--ln);border-radius:8px;font-family:monospace;font-size:.9rem">
+    <button class="btn" style="width:auto;padding:8px 14px;font-size:.9rem" onclick="saveTokenInline()">💾 حفظ</button>
+    <button class="btn btn-secondary" style="width:auto;padding:8px 14px;font-size:.9rem" onclick="clearToken()">🗑️ مسح</button>
+    <button class="btn btn-secondary" style="width:auto;padding:8px 14px;font-size:.9rem" onclick="testStorage()">🧪 اختبار</button>
+  </div>
+</div>
 
 <div class="alert" id="alert"></div>
 
@@ -167,10 +175,11 @@ const alertEl=$('#alert'),listEl=$('#articlesList'),statusEl=$('#listStatus'),to
 function showAlert(msg,type='info'){alertEl.textContent=msg;alertEl.className='alert alert-'+type;alertEl.style.display='block';setTimeout(()=>alertEl.style.display='none',5000)}
 function showTab(t){$$('.tab-btn').forEach(b=>b.classList.toggle('active',b.dataset.tab===t));$$('.tab-content').forEach(c=>c.classList.toggle('active',c.id==='tab'+t.charAt(0).toUpperCase()+t.slice(1)));if(t==='list')loadArticles()}
 
-function loadToken(){const t=localStorage.getItem('gh_pat');if(t){token=t;tokenStatusEl.className='token-status token-ok';tokenStatusEl.innerHTML='✅ توكن محفوظ — <button class="btn btn-secondary" style="padding:4px 10px;font-size:.75rem" onclick="clearToken()">مسح</button> <button class="btn btn-secondary" style="padding:4px 10px;font-size:.75rem" onclick="testStorage()">🧪 اختبار التخزين</button>';loadArticles()}else{tokenStatusEl.className='token-status token-warn';tokenStatusEl.innerHTML='🔑 لم يتم تعيين توكن GitHub — <button class="btn btn-secondary" style="padding:4px 10px;font-size:.75rem" onclick="document.getElementById(\'tokenModal\').style.display=\'flex\'">إعداد التوكن</button> <button class="btn btn-secondary" style="padding:4px 10px;font-size:.75rem" onclick="testStorage()">🧪 اختبار التخزين</button>'}}
+function loadToken(){const t=localStorage.getItem('gh_pat');const inline=$('#patInputInline');if(t){token=t;tokenStatusEl.className='token-status token-ok';if(inline){inline.value=t;inline.style.borderColor='var(--g)'}loadArticles()}else{token='';tokenStatusEl.className='token-status token-warn';if(inline){inline.value='';inline.style.borderColor='var(--ln)'}}}
 function testStorage(){try{localStorage.setItem('test','ok');const v=localStorage.getItem('test');localStorage.removeItem('test');showAlert('✅ localStorage يعمل: '+v,'success')}catch(e){showAlert('❌ localStorage معطل: '+e.message,'error')}}
-function saveToken(){const t=$('#patInput').value.trim();if(!t.startsWith('ghp_')){showAlert('التوكن يجب أن يبدأ بـ ghp_','error');return}try{localStorage.setItem('gh_pat',t);showAlert('✅ تم الحفظ في localStorage','success');}catch(e){showAlert('❌ فشل الحفظ: '+e.message,'error');return}token=t;document.getElementById('tokenModal').style.display='none';loadToken()}
-function clearToken(){localStorage.removeItem('gh_pat');token='';loadToken()}
+function saveTokenInline(){const inline=$('#patInputInline');const t=inline.value.trim();if(!t.startsWith('ghp_')){showAlert('التوكن يجب أن يبدأ بـ ghp_','error');inline.focus();return}try{localStorage.setItem('gh_pat',t);showAlert('✅ تم الحفظ في localStorage','success');}catch(e){showAlert('❌ فشل الحفظ: '+e.message,'error');return}token=t;inline.style.borderColor='var(--g)';loadToken()}
+function saveToken(){saveTokenInline()}
+function clearToken(){localStorage.removeItem('gh_pat');token='';const inline=$('#patInputInline');if(inline){inline.value='';inline.style.borderColor='var(--ln)'}loadToken()}
 
 async function api(path,opts={}){if(!token)throw new Error('لا يوجد توكن');const res=await fetch(`https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}${path}`,{...opts,headers:{Authorization:`Bearer ${token}`,Accept:'application/vnd.github+json',...(opts.headers||{})}});if(!res.ok){const e=await res.json().catch(()=>({}));throw new Error(e.message||`HTTP ${res.status}`)}return res.json()}
 
